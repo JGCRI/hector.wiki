@@ -11,14 +11,15 @@
 
 **prepareToRun()**
 * Any initialization that depends on user-input data.
+* Any initialization that depends on model start date.
 
 **setData()**
 
 **getData()**
 
-**run()**
-
 **runSpinup()**
+
+**run()**
 
 **shutDown()**
 * Close the log.

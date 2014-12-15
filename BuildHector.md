@@ -1,1 +1,117 @@
-instructions here
+Installing and building - all platforms
+---------------------------------
+Hector relies on several libraries, all of which are freely available
+under a GPL or similar license. In order to build and run Hector, you
+will need to download and install these libraries on your system. These include:
+
+* *REQUIRED*: Boost. Free peer-reviewed portable C++ source libraries, available at http://www.boost.org/. 
+Hector uses only the parts of Boost that are implemented as header libraries (i.e., all of the code is 
+contained in header files that are included and compiled with the Hector source). Therefore, all you need to 
+do to set up Boost is to download and extract it. Hector has been tested with Boost version 1_45_0.
+
+* *REQUIRED*: Gnu Scientific Library. A numerical library for C and C++, available at http://www.gnu.org/software/gsl/. 
+You will need to download and follow the Boost README instructions. Hector has been tested with GSL version 1.16.
+
+* *OPTIONAL*: Googletest framework. TODO.
+
+Installing and building - Mac OS X
+---------------------------------
+Installing and building - Mac OS X
+
+Installing and building - Windows
+---------------------------------
+Installing and building - Windows
+
+Installing and building - Linux
+---------------------------------
+The Hector makefiles look for the required libraries (above) in certain default
+locations, but those defaults can be overridden by setting the
+environment variables described below.
+
+# Boost
+Hector uses only the parts of Boost that are implemented as header
+libraries (i.e., all of the code is contained in header files that are
+included and compiled with the Hector source; you do not need to link
+to any precompiled libraries). Therefore, all you need to do to set
+up Boost is to download it and extract it from its tar file. 
+
+Environment variables:
+
+* BOOSTVERSION (default: `1_45_0`). The Boost version will appear in the name of the tar file you downloaded. It is used only to determine the default installation
+directory (see below). If you override the default installation
+directory, then you can ignore this variable
+
+* BOOSTROOT (default `$(HOME)/src/boost_$(BOOSTVERSION)`).
+This variable should contain the full name of the directory created
+when you unpacked Boost. If you unpacked Boost in `$(HOME)/src`, then
+all you need to do is set the BOOSTVERSION variable and leave this everything else
+alone. If you unpacked it somewhere else, or if you changed the name
+of the directory that was created when you unpacked it, then you will
+need to set this variable explicitly.
+
+# GNU Scientific Library (GSL)
+You will need to compile and install the GSL. To do this, unpack the
+GSL tar file in the location of your choice. Follow the setup
+instructions in the GSL README file. Briefly, they comprise three
+steps:  `./configure`, `make`, and `make install`. You will need to
+have root (superuser) privilege to perform the last step, unless you
+choose an install directory somewhere under your own home directory
+(see the GSL README for instructions on how to do this). The default
+install location is /usr/local, and that is also the default for
+Hector. Therefore, if you use the GSL default installation procedure,
+you will not need to override the Hector defaults. If you choose to
+install GSL somewhere else, use the environment variable below to indicate
+where you installed it.
+
+Environment variables:
+
+* GSLROOT (default: `/usr/local`).
+    Set this variable to the same install directory that you used when you
+    configured GSL.
+
+# Google Test Framework (gtest)
+TODO. This is not required to run Hector.
+
+# Shared Library Search Path
+Some of the libraries used by Hector (such as the GSL) will be
+compiled into shared libraries that will loaded at run time. It is
+best if these libraries are in directories that are part of your
+system's shared library search path. On many systems `/usr/local` is
+already in that path. If you install the libraries somewhere else,
+you may need to add the installation directories to the list given in
+`/etc/ld.so.conf`. Whether or not you install the GSL libraries in the default location, when you compile and install them 
+you may need to refresh the library cache by running
+`ldconfig` (which generally requires root privilege), or by rebooting your system 
+(which does not).
+
+If you are unable to add your library installation directory to the
+library search path, you will need to add the installation directory
+to the environment variable `LD_LIBRARY_PATH`.  Try not to use this approach if you 
+can help it because it can cause some conflicts with other software on your system.
+Instead, ask your system administrator if ldconfig is right for you.
+
+# Building Hector
+Once the necessary libraries are installed, change to the top-level
+Hector directory and type `make hector`. The hector executable will
+be built in the `source/` subdirectory. If you ever need to rebuild,
+you can type `make clean` to clear away the executable and all of the
+intermediate files.
+
+There are two additional environment variables that you can use to
+fine-tune the build process. The `CXXEXTRA` variable is passed to the
+C++ compiler. You can use this variable to pass extra options to the
+compiler without changing the Makefile. In particular, specifying
+optimization options in `CXXEXTRA` such as -O or -O0 will override the
+default value of -O3.
+
+The `CXXPROF` variable is passed both to the compiler and the linker.
+It is intended to turn on performance profiling, which must be
+specified at both the compile and link stages of the build, so it
+generally should be either unset (for normal operation) or set to -pg
+(for profiling). Profiling slows the code down dramatically, so if you use it, be
+sure to unset `CXXPROF` and rebuild when you are ready to go back to
+production runs.
+
+Installing and building - iOS/Android
+---------------------------------
+Not yet. ;)

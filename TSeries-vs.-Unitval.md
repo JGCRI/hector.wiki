@@ -1,0 +1,62 @@
+tseries - stores information as a time series -  value and date
+unitval - not associated with a specific date/time
+
+
+In component X
+
+set in X.hpp
+
+	unitval X
+	or 
+	tseries<unitval> X
+
+in x.cpp under init or the conctructor
+	if a tseries, allow for interpolation
+	O3.allowInterp(true);
+
+in X.cpp under setData
+
+unitval example:
+
+if( varName == D_PREINDUSTRIAL_N2O ) {
+            H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );
+            N0 = unitval::parse_unitval( data.value_str, data.units_str, U_PPBV_N2O );
+
+
+
+tseries example:
+
+if( varName == D_EMISSIONS_N2O ) {
+            H_ASSERT( data.date != Core::undefinedIndex(), "date required" );
+            N2O_emissions.set( data.date, unitval::parse_unitval( data.value_str, data.units_str, U_TG_N2O ) );
+        
+** note the difference in == (date not allowed) and != (date required) between the two
+
+in X.cpp under getData
+
+
+unitval example:
+
+ if (  varName == D_PREINDUSTRIAL_O3 ) {
+            H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );
+            PO3 = unitval::parse_unitval( data.value_str, data.units_str, U_DU_O3 );
+
+tseries example:
+
+if( varName == D_ATMOSPHERIC_N2O ) {
+        H_ASSERT( date != Core::undefinedIndex(), "Date required for atmospheric N2O" );
+        returnval = N2O.get( date );
+
+If setting a new variable, see documentation for adding a new variable
+
+
+in X.cpp under run
+
+set the variable (in this case N2O) to a tseries in this order - (runToDate, unitval)
+   N2O.set( runToDate, unitval( previous_n2o + dN2O, U_PPBV_N2O ) );
+
+in order to print to the log file: 
+ H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " N2O concentraion = " << N2O.get( runToDate ) << std::endl;
+
+or (for example, not within the code) if we are setting a variable to a unitval 
+	N2O.set( x+y, U_PPBV_N2O );

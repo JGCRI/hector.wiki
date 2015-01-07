@@ -3,25 +3,25 @@ Steps to creating a tseries or unitval variable within Hector.
 tseries - the basic time series data type  
 unitval - a very basic units system for numbers
 
-Step One:
+Step One (x.hpp):
 ------------
-In component X.hpp:  
-unitval X  
+ 
+* unitval X  
 or   
-tseries<unitval> X  
+* tseries<unitval> X  
 
-in x.cpp under init or the conctructor
-	if a tseries, allow for interpolation
-	O3.allowInterp(true);
+Step Two (X.cpp):
+---------  
+Under init or the conctructor:  
+	if a tseries, allow for interpolation  
+	`X.allowInterp(true); ` 
 
-in X.cpp under setData
-
-unitval example:
+Under setData: 
+unitval example:  
 
 if( varName == D_PREINDUSTRIAL_N2O ) {
             H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );
             N0 = unitval::parse_unitval( data.value_str, data.units_str, U_PPBV_N2O );
-
 
 
 tseries example:
@@ -32,16 +32,15 @@ if( varName == D_EMISSIONS_N2O ) {
         
 ** note the difference in == (date not allowed) and != (date required) between the two
 
-in X.cpp under getData
+Under getData:  
 
-
-unitval example:
+unitval example:  
 
  if (  varName == D_PREINDUSTRIAL_O3 ) {
             H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );
             PO3 = unitval::parse_unitval( data.value_str, data.units_str, U_DU_O3 );
 
-tseries example:
+tseries example:  
 
 if( varName == D_ATMOSPHERIC_N2O ) {
         H_ASSERT( date != Core::undefinedIndex(), "Date required for atmospheric N2O" );
@@ -49,14 +48,13 @@ if( varName == D_ATMOSPHERIC_N2O ) {
 
 If setting a new variable, see documentation for adding a new variable
 
-
-in X.cpp under run
+Under run:  
 
 set the variable (in this case N2O) to a tseries in this order - (runToDate, unitval)
-   N2O.set( runToDate, unitval( previous_n2o + dN2O, U_PPBV_N2O ) );
+   `N2O.set( runToDate, unitval( previous_n2o + dN2O, U_PPBV_N2O ) );`  
 
 in order to print to the log file: 
- H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " N2O concentraion = " << N2O.get( runToDate ) << std::endl;
+` H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " N2O concentraion = " << N2O.get( runToDate ) << std::endl;`
 
 or (for example, not within the code) if we are setting a variable to a unitval 
-	N2O.set( x+y, U_PPBV_N2O );
+	`N2O.set( x+y, U_PPBV_N2O );`

@@ -20,7 +20,7 @@ Step three (within X.cpp):
 ---------
 Make sure that you `#include X.hpp`.
 
-_In X::X (constructor)_  
+_In the constructor_  
 If the variable is a tseries, add all of the variables allowing for interpolation and their corresponding names
 	
 	XComponent::XComponent() {
@@ -37,7 +37,7 @@ _In X::setData_
 Set the data that are used as inputs within this component, typically coming from the ini file.  [[For examples of tseries vs. unitvals in setData|AddTSeries]].
 
 _In X::prepareToRun_
-TODO
+TODO: describe
 
 _In X::run_
 The run method contains the equations and code used in this component.  Here is where you would want a log statement, written out to the component's log.
@@ -47,11 +47,17 @@ The run method contains the equations and code used in this component.  Here is 
 TODO: mention spinup flag return.
 
 
-_In X::getData:_  
+_In X::getData_  
 These are data that the component can provide to another component, or the data that is being generated within the component. [[For examples of tseries vs. unitvals in getData|AddTSeries]].
 
-_In X::shutDown:_  
-TODO
+_In X::shutDown_  
+TODO: describe
+
+_In X::setData_
+TODO: describe
+
+_In X::getData_
+TODO: describe
 
 Step four (Outside of X.cpp and X.hpp):
 ----------------------------------------

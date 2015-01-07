@@ -58,7 +58,7 @@ _In core.cpp_
        `modelComponents[ temp-->getComponentName() ] = temp;`
 
 _In component_names.hpp_  
-	Under component names: 
+	Under component names:   
         `#define X_COMPONENT_NAME “x”`
 	
 _In component_data.hpp_     
@@ -66,7 +66,7 @@ _In component_data.hpp_
 	`#define D_ATMOSPHERIC_X      "X"`
 
 _In csv_outputstream_visitor.cpp_  
-	#include 'components/xcomponent.hpp'  
+	`#include 'components/xcomponent.hpp' ` 
          
 	void CSVOutputStreamVisitor::visit( XComponent* c ) {
    	if( !core->outputEnabled( c->getComponentName() ) && !in_spinup ) return;

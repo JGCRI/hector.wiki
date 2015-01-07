@@ -1,8 +1,8 @@
 Generally Hector follows [Semantic Versioning](http://semver.org). Briefly, this means that given a version number MAJOR.MINOR.PATCH, we increment the:
 
-- MAJOR version when we make incompatible API, input, or output format changes.
-- MINOR version when we add functionality in a backwards-compatible manner.
-- PATCH version when we make backwards-compatible bug fixes. The output *results* may change, though.
+- MAJOR version when we make incompatible API, input, or output format changes,
+- MINOR version when we add functionality in a backwards-compatible manner, and
+- PATCH version when we make backwards-compatible bug fixes.
 
 **Note however** that because Hector is a scientific model our definition of "backward compatible" does *not* mean that the results won't change, only that your previous input files, APIs, and output scripts will still work.
 

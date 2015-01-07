@@ -5,7 +5,7 @@ It is best to use an already constructed component as an example as you add a ne
 Step one:
 -----------
 
-Add two new files:
+Add two new files:  
 * /trunk/headers/core/xcomponent.hpp
 * /trunk/source/core/xcomponent.cpp
 
@@ -13,51 +13,51 @@ Add two new files:
 
 Step two (within X.cpp):
 ---------
-_under Constructor:_
+_under Constructor:_  
 If the variable is a tseries, add all of the variables allowing for interpolation and their corresponding names
 	
 	XComponent::XComponent() {
 	    X_emissions.allowInterp( true ); 
 	    X_emissions.name = X_COMPONENT_NAME; 
 
-_Under init:_
+_Under init:_  
 Inform the core what data the component can provide (registerCapability) and what data the component depends on (registerDependency)
 
 	core->registerCapability( D_ATMOSPHERIC_X, getComponentName() );
 	core->registerDependency( D_LIFETIME_X, getComponentName() );
 
-_Under setData:_
-Set the data that are used as inputs within this component, typically coming from the ini file.  [[For examples of tseries vs. unitvals|TSeries vs. Unitval]].
+_Under setData:_  
+Set the data that are used as inputs within this component, typically coming from the ini file.  [[For examples of tseries vs. unitvals in setData|TSeries vs. Unitval]].
 
-_Under run:_
+_Under run:_  
 The run method contains the equations used in this component.  Here is where you would want a log statement, written out to the component's log.
 
 `H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " X concentration = " << X.get( runToDate ) << std::endl;`
 
-_Under getData:_
-These are data that the component can provide to another component, or the data that is being generated within the component.
+_Under getData:_  
+These are data that the component can provide to another component, or the data that is being generated within the component. [[For examples of tseries vs. unitvals in getData|TSeries vs. Unitval]].
 
 Step 3 (Outside of the main .cpp and .hpp files):
 ----------------------------------------
 
-_In avistor.hpp_ 
+_In avistor.hpp_   
        Add class XComponent under the declarations of subclasses
        Add `virtual void visit( XComponent*c ) {}`
 
-_In core.cpp_
+_In core.cpp_  
 	#include "components/xcomponent.hpp"
        Under init add:
 		temp =  new XComponent();
        modelComponents[ temp-->getComponentName() ] = temp;
 
-_In component_names.hpp_
+_In component_names.hpp_  
 	Under component names: #define X_COMPONENT_NAME “x”
 	
-_In component_data.hpp_
+_In component_data.hpp_     
 	define the variables within the component
 	#define D_ATMOSPHERIC_X      "X"
 
-_In csv_outputstream_visitor.cpp_
+_In csv_outputstream_visitor.cpp_  
 	#include 'components/xcomponent.hpp'
          
 	void CSVOutputStreamVisitor::visit( XComponent* c ) {
@@ -65,6 +65,6 @@ _In csv_outputstream_visitor.cpp_
 	STREAM_MESSAGE_DATE( csvFile, c, D_X_COMPONENT, current_date );
 	}
 
-_In csv_outputsream_visitor.hpp_
-	under public
+_In csv_outputsream_visitor.hpp_  
+	under public  
 	virtual void visit( XComponent* c);

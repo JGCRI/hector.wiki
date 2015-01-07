@@ -1,3 +1,4 @@
+Steps to creating a tseries or unitval variable within Hector.  
 
 tseries - the basic time series data type  
 unitval - a very basic units system for numbers

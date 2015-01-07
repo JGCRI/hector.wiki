@@ -34,7 +34,7 @@ Inform the core what data the component can provide (registerCapability) and wha
 	core->registerDependency( D_LIFETIME_X, getComponentName() );
 
 _Under setData:_  
-Set the data that are used as inputs within this component, typically coming from the ini file.  [[For examples of tseries vs. unitvals in setData|TSeries vs. Unitval]].
+Set the data that are used as inputs within this component, typically coming from the ini file.  [[For examples of tseries vs. unitvals in setData|AddTSeries]].
 
 _Under run:_  
 The run method contains the equations used in this component.  Here is where you would want a log statement, written out to the component's log.
@@ -42,7 +42,7 @@ The run method contains the equations used in this component.  Here is where you
 `H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " X concentration = " << X.get( runToDate ) << std::endl;`
 
 _Under getData:_  
-These are data that the component can provide to another component, or the data that is being generated within the component. [[For examples of tseries vs. unitvals in getData|TSeries vs. Unitval]].
+These are data that the component can provide to another component, or the data that is being generated within the component. [[For examples of tseries vs. unitvals in getData|AddTSeries]].
 
 Step four (Outside of X.cpp and X.hpp):
 ----------------------------------------

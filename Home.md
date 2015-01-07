@@ -1,7 +1,17 @@
 Welcome to the hector wiki!
+============================
 
-This is a test.
+Science issues
+--------------------
+* one
+* two
 
-Learn how to [[create a new component in Hector|AddNewComponent]].
+Building and running Hector
+--------------------
+* Learn how to [[build Hector from source|BuildHector]].
+* other
 
-Learn how to [[build Hector from source|BuildHector]].
+Programming topics
+--------------------
+* Learn how to [[create a new component in Hector|AddNewComponent]].
+* Hector internals: [unitvals](Unitvals), [time series](TimeSeries), data passing.

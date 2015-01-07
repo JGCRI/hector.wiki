@@ -42,7 +42,7 @@ Step 3 (Outside of the main .cpp and .hpp files):
 
 _In avistor.hpp_ 
        Add class XComponent under the declarations of subclasses
-       Add virtual void visit( XComponent*c ) {}
+       Add `virtual void visit( XComponent*c ) {}`
 
 _In core.cpp_
 	#include "components/xcomponent.hpp"

@@ -11,8 +11,7 @@ It is best to copy and modify the corresponding files from an already constructe
 
 Step two (within X.hpp):  
 -----------
-Under `private` list the variables that are used in the component and their corresponding type.  
-E.g. 
+Under `private` list the variables that are used in the component and their corresponding type. E.g. 
 * `tseries<unitval> x` to create a time series. Read about the model's `unitval` type system [here](HectorUnitvals).
 * `unitval x` 
 * `double x` 
@@ -21,29 +20,38 @@ Step three (within X.cpp):
 ---------
 Make sure that you `#include X.hpp`.
 
-_under Constructor:_  
+_In X::X (constructor)_  
 If the variable is a tseries, add all of the variables allowing for interpolation and their corresponding names
 	
 	XComponent::XComponent() {
 	    X_emissions.allowInterp( true ); 
 	    X_emissions.name = X_COMPONENT_NAME; 
 
-_Under init:_  
-Inform the core what data the component can provide (registerCapability) and what data the component depends on (registerDependency)
+_In X::init_  
+Inform the core what data the component can provide (*registerCapability*) and what data the component depends on (*registerDependency*)
 
 	core->registerCapability( D_ATMOSPHERIC_X, getComponentName() );
 	core->registerDependency( D_LIFETIME_X, getComponentName() );
 
-_Under setData:_  
+_In X::setData_  
 Set the data that are used as inputs within this component, typically coming from the ini file.  [[For examples of tseries vs. unitvals in setData|AddTSeries]].
 
-_Under run:_  
-The run method contains the equations used in this component.  Here is where you would want a log statement, written out to the component's log.
+_In X::prepareToRun_
+TODO
+
+_In X::run_
+The run method contains the equations and code used in this component.  Here is where you would want a log statement, written out to the component's log.
 
 `H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " X concentration = " << X.get( runToDate ) << std::endl;`
 
-_Under getData:_  
+TODO: mention spinup flag return.
+
+
+_In X::getData:_  
 These are data that the component can provide to another component, or the data that is being generated within the component. [[For examples of tseries vs. unitvals in getData|AddTSeries]].
+
+_In X::shutDown:_  
+TODO
 
 Step four (Outside of X.cpp and X.hpp):
 ----------------------------------------

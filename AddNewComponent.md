@@ -52,13 +52,14 @@ _In avistor.hpp_
        Add `virtual void visit( XComponent*c ) {}`
 
 _In core.cpp_  
-	`#include "components/xcomponent.hpp"  `
-       Under init add:
+	`#include "components/xcomponent.hpp"  `  
+       Under init add:  
 		`temp =  new XComponent();`  
        `modelComponents[ temp-->getComponentName() ] = temp;`
 
 _In component_names.hpp_  
-	Under component names: `#define X_COMPONENT_NAME “x”`
+	Under component names: 
+        `#define X_COMPONENT_NAME “x”`
 	
 _In component_data.hpp_     
 	define the variables within the component  

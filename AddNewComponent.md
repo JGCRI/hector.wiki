@@ -1,6 +1,4 @@
-Here are the steps to create a new component (x):
-It is best to use an already constructed component as an example as you add a new component.
-
+Here are the steps to create a new component `X`.
 
 Step one:
 -----------
@@ -9,17 +7,19 @@ Add two new files:
 * /trunk/headers/core/xcomponent.hpp
 * /trunk/source/core/xcomponent.cpp
 
+It is best to copy and modify the corresponding files from an already constructed component.
+
 Step two (within X.hpp):  
 -----------
 Under `private` list the variables that are used in the component and their corresponding type  
 E.g. 
-* `tseries<unitval>x ` 
+* `tseries<unitval>x` 
 * `unitval x` 
 * `double x` 
 
 Step three (within X.cpp):
 ---------
- \#include .hpp file in .cpp file  
+Make sure that you `\#include` the corresponding `.hpp` file.
 
 _under Constructor:_  
 If the variable is a tseries, add all of the variables allowing for interpolation and their corresponding names

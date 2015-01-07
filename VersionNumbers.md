@@ -17,7 +17,7 @@ New parameter, backward compatible<sup>1</sup> | MINOR
 New component, backward compatible<sup>2</sup> | MINOR
 New parameter, not backward compatible<sup>3</sup> | MAJOR
 New component, not backward compatible<sup>4</sup> | MAJOR
-Unit change for parameter or output<sup>5</sup> | MAJOR
+Name or unit change for parameter or output<sup>5</sup> | MAJOR
 
 
 1. E.g. `x` was internal, can now be set via input, but if not present the old default value is used.

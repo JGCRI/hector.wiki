@@ -10,7 +10,8 @@ Add two new files:
 * /trunk/source/core/xcomponent.cpp
 
 Step two (within X.hpp):  
-under private list the variables that are used in the component and their corresponding type  
+-----------
+Under `private` list the variables that are used in the component and their corresponding type  
 E.g. 
 * `tseries<unitval>x ` 
 * `unitval x` 

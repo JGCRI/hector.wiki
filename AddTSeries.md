@@ -19,16 +19,16 @@ _In X::init or X::conctructor:_
 _In X::setData:_ 
 unitval example:  
 
-if( varName == D_PREINDUSTRIAL_N2O ) {
-            H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );
-            N0 = unitval::parse_unitval( data.value_str, data.units_str, U_PPBV_N2O );
+`if( varName == D_PREINDUSTRIAL_N2O ) {`
+            `H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );`
+            `N0 = unitval::parse_unitval( data.value_str, data.units_str, U_PPBV_N2O );`
 
 
 tseries example:
 
-if( varName == D_EMISSIONS_N2O ) {
-            H_ASSERT( data.date != Core::undefinedIndex(), "date required" );
-            N2O_emissions.set( data.date, unitval::parse_unitval( data.value_str, data.units_str, U_TG_N2O ) );
+`if( varName == D_EMISSIONS_N2O ) {`
+            `H_ASSERT( data.date != Core::undefinedIndex(), "date required" );`
+            `N2O_emissions.set( data.date, unitval::parse_unitval( data.value_str, data.units_str, U_TG_N2O ) );`
         
 ** note the difference in == (date not allowed) and != (date required) between the two
 
@@ -36,25 +36,25 @@ _In X::getData:_
 
 unitval example:  
 
- if (  varName == D_PREINDUSTRIAL_O3 ) {
-            H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );
-            PO3 = unitval::parse_unitval( data.value_str, data.units_str, U_DU_O3 );
+` if (  varName == D_PREINDUSTRIAL_X ) {`
+            `H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );`
+            `PX = unitval::parse_unitval( data.value_str, data.units_str, U_GG_X );`
 
 tseries example:  
 
-if( varName == D_ATMOSPHERIC_N2O ) {
-        H_ASSERT( date != Core::undefinedIndex(), "Date required for atmospheric N2O" );
-        returnval = N2O.get( date );
+`if( varName == D_ATMOSPHERIC_X ) {`
+        `H_ASSERT( date != Core::undefinedIndex(), "Date required for atmospheric X" );`
+        `returnval = X.get( date );`
 
 If setting a new variable, see documentation for adding a new variable
 
 _In X::run:_  
 
-set the variable (in this case N2O) to a tseries in this order - (runToDate, unitval)  
-   `N2O.set( runToDate, unitval( previous_n2o + dN2O, U_PPBV_N2O ) );`  
+set the variable to a tseries in this order - (runToDate, unitval)  
+   `X.set( runToDate, unitval( previous_x + dx, U_GG_X ) );`  
 
 in order to print to the log file:   
-` H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " N2O concentraion = " << N2O.get( runToDate ) << std::endl;`
+` H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " X concentraion = " << X.get( runToDate ) << std::endl;`
 
-or (for example, not within the code) if we are setting a variable to a unitval   
-	`N2O.set( x+y, U_PPBV_N2O );`
+or if we are setting a variable to a unitval   
+	`X.set( x+y, U_GG_X );`

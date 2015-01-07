@@ -31,6 +31,8 @@ Set the data that are used as inputs within this component, typically coming fro
 Under run:
 The run method contains the equations used in this component.  Here is where you would want a log statement, written out to the component's log.
 
+H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " X concentration = " << X.get( runToDate ) << std::endl;
+
 Under getData:
 These are data that the component can provide to another component, or the data that is being generated within the component.
 

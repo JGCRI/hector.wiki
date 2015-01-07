@@ -4,7 +4,7 @@ Generally Hector follows [Semantic Versioning](http://semver.org). Briefly, this
 - MINOR version when we add functionality in a backwards-compatible manner. This may change model output format (new variables), or input *format* (new parameters, but old input files still guaranteed to work).
 - PATCH version when we make backwards-compatible bug fixes that don't change the output or input format (variables, units, etc). Note however that the input *parameters* or output *results* may change.
 
-Note that because Hector is a scientific model, however, our definition of "backward compatible" does *not* mean that the results won't change, only that your previous input files, APIs, and output scripts will still work.
+**Note** that because Hector is a scientific model, however, our definition of "backward compatible" does *not* mean that the results won't change, only that your previous input files, APIs, and output scripts will still work.
 
 Example  | Version Change
 ----------------------------------------- | -------------

@@ -1,4 +1,4 @@
-A page about the model's `unitval` system.
+Hector both allows (internally to each component, and inputs) and requires (passing data between components, and outputs) values to have *units*. The internal unit system is simple, not providing [preprocessor unit conversion](http://www.boost.org/doc/libs/1_57_0/doc/html/boost_units.html) for example, but also lightweight and easy. Our use of units is prompted primarily by safety–to avoid the "Mars Surveyor" problem of mismatched unit–as well as having easy-to-interpret outputs. 
 
 Steps to creating a  unitval variable within Hector.  
 

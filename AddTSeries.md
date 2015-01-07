@@ -50,11 +50,11 @@ If setting a new variable, see documentation for adding a new variable
 
 _Under run:_  
 
-set the variable (in this case N2O) to a tseries in this order - (runToDate, unitval)
+set the variable (in this case N2O) to a tseries in this order - (runToDate, unitval)  
    `N2O.set( runToDate, unitval( previous_n2o + dN2O, U_PPBV_N2O ) );`  
 
-in order to print to the log file: 
+in order to print to the log file:   
 ` H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " N2O concentraion = " << N2O.get( runToDate ) << std::endl;`
 
-or (for example, not within the code) if we are setting a variable to a unitval 
+or (for example, not within the code) if we are setting a variable to a unitval   
 	`N2O.set( x+y, U_PPBV_N2O );`

@@ -1,4 +1,5 @@
 Here are the steps to create a new component (x):
+It is best to use an already constructed component as an example as you add a new component.
 
 
 Step one:
@@ -36,8 +37,7 @@ The run method contains the equations used in this component.  Here is where you
 Under getData:
 These are data that the component can provide to another component, or the data that is being generated within the component.
 
-----------------------------------------
-Outside of the main .cpp and .hpp files
+Step 3 (Outside of the main .cpp and .hpp files):
 ----------------------------------------
 
 In avistor.hpp 

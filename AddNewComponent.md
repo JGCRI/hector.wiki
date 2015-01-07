@@ -9,10 +9,17 @@ Add two new files:
 * /trunk/headers/core/xcomponent.hpp
 * /trunk/source/core/xcomponent.cpp
 
- \#include .hpp file in .cpp file
+Step two (within X.hpp):  
+under private list the variables that are used in the component and their corresponding type  
+E.g. 
+* `tseries<unitval>x ` 
+* `unitval x` 
+* `double x` 
 
-Step two (within X.cpp):
+Step three (within X.cpp):
 ---------
+ \#include .hpp file in .cpp file  
+
 _under Constructor:_  
 If the variable is a tseries, add all of the variables allowing for interpolation and their corresponding names
 	
@@ -37,7 +44,7 @@ The run method contains the equations used in this component.  Here is where you
 _Under getData:_  
 These are data that the component can provide to another component, or the data that is being generated within the component. [[For examples of tseries vs. unitvals in getData|TSeries vs. Unitval]].
 
-Step 3 (Outside of the main .cpp and .hpp files):
+Step four (Outside of X.cpp and X.hpp):
 ----------------------------------------
 
 _In avistor.hpp_   

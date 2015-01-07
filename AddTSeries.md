@@ -12,11 +12,11 @@ or
 
 Step Two (X.cpp):
 ---------  
-Under init or the conctructor:  
+_Under init or the conctructor:_  
 	if a tseries, allow for interpolation  
 	`X.allowInterp(true); ` 
 
-Under setData: 
+_Under setData:_ 
 unitval example:  
 
 if( varName == D_PREINDUSTRIAL_N2O ) {
@@ -32,7 +32,7 @@ if( varName == D_EMISSIONS_N2O ) {
         
 ** note the difference in == (date not allowed) and != (date required) between the two
 
-Under getData:  
+_Under getData:_  
 
 unitval example:  
 
@@ -48,7 +48,7 @@ if( varName == D_ATMOSPHERIC_N2O ) {
 
 If setting a new variable, see documentation for adding a new variable
 
-Under run:  
+_Under run:_  
 
 set the variable (in this case N2O) to a tseries in this order - (runToDate, unitval)
    `N2O.set( runToDate, unitval( previous_n2o + dN2O, U_PPBV_N2O ) );`  

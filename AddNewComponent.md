@@ -12,7 +12,7 @@ It is best to copy and modify the corresponding files from an already constructe
 Step two (within X.hpp):  
 -----------
 Under `private` list the variables that are used in the component and their corresponding type. E.g. 
-* `tseries<unitval> x` to create a [time series](CreateTSeries).
+* `tseries<unitval> x` to create a [time series](AddTSeries).
 * `unitval x` to declare a [value with unit](HectorUnitvals).
 * `double x` 
 

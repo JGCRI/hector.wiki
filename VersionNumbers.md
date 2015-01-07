@@ -14,7 +14,7 @@ New variable in output stream   | MINOR
 New parameter, backward compatible (1) | MINOR
 New component, backward compatible (2) | MINOR
 New parameter, not backward compatible (3) | MAJOR
-New component, backward compatible (4) | MINOR
+New component, not backward compatible (4) | MAJOR
 Unit change for parameter or output (5) | MAJOR
 
 

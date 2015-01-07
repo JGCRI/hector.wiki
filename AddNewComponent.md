@@ -27,7 +27,7 @@ Inform the core what data the component can provide (registerCapability) and wha
 	core->registerDependency( D_LIFETIME_X, getComponentName() );
 
 _Under setData:_
-Set the data that are used as inputs within this component, typically coming from the ini file.  See [[create a new component in Hector|TSeries vs. Unitval]] for examples of tseries versus unitvals in setData.
+Set the data that are used as inputs within this component, typically coming from the ini file.  [[For examples of tseries vs. unitvals|TSeries vs. Unitval]].
 
 _Under run:_
 The run method contains the equations used in this component.  Here is where you would want a log statement, written out to the component's log.

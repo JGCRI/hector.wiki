@@ -41,24 +41,24 @@ Step 3 (Outside of the main .cpp and .hpp files):
 ----------------------------------------
 
 _In avistor.hpp_   
-       Add class XComponent under the declarations of subclasses
+       Add class XComponent under the declarations of subclasses  
        Add `virtual void visit( XComponent*c ) {}`
 
 _In core.cpp_  
-	#include "components/xcomponent.hpp"
+	`#include "components/xcomponent.hpp"  `
        Under init add:
-		temp =  new XComponent();
-       modelComponents[ temp-->getComponentName() ] = temp;
+		`temp =  new XComponent();`  
+       `modelComponents[ temp-->getComponentName() ] = temp;`
 
 _In component_names.hpp_  
-	Under component names: #define X_COMPONENT_NAME “x”
+	Under component names: `#define X_COMPONENT_NAME “x”`
 	
 _In component_data.hpp_     
-	define the variables within the component
-	#define D_ATMOSPHERIC_X      "X"
+	define the variables within the component  
+	`#define D_ATMOSPHERIC_X      "X"`
 
 _In csv_outputstream_visitor.cpp_  
-	#include 'components/xcomponent.hpp'
+	#include 'components/xcomponent.hpp'  
          
 	void CSVOutputStreamVisitor::visit( XComponent* c ) {
    	if( !core->outputEnabled( c->getComponentName() ) && !in_spinup ) return;
@@ -67,4 +67,4 @@ _In csv_outputstream_visitor.cpp_
 
 _In csv_outputsream_visitor.hpp_  
 	under public  
-	virtual void visit( XComponent* c);
+	`virtual void visit( XComponent* c);`

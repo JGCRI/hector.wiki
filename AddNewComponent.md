@@ -4,14 +4,14 @@ Step one:
 -----------
 
 Add two new files:  
-* /trunk/headers/core/xcomponent.hpp
-* /trunk/source/core/xcomponent.cpp
+* headers/core/X.hpp
+* source/core/X.cpp
 
 It is best to copy and modify the corresponding files from an already constructed component.
 
 Step two (within X.hpp):  
 -----------
-Under `private` list the variables that are used in the component and their corresponding type  
+Under `private` list the variables that are used in the component and their corresponding type.  
 E.g. 
 * `tseries<unitval>x` 
 * `unitval x` 
@@ -19,7 +19,7 @@ E.g.
 
 Step three (within X.cpp):
 ---------
-Make sure that you `\#include` the corresponding `.hpp` file.
+Make sure that you `#include X.hpp`.
 
 _under Constructor:_  
 If the variable is a tseries, add all of the variables allowing for interpolation and their corresponding names

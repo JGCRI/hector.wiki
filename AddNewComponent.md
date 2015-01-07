@@ -53,12 +53,6 @@ These are data that the component can provide to another component, or the data 
 _In X::shutDown_  
 TODO: describe
 
-_In X::setData_
-TODO: describe
-
-_In X::getData_
-TODO: describe
-
 Step four (Outside of X.cpp and X.hpp):
 ----------------------------------------
 

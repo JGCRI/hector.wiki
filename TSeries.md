@@ -26,7 +26,7 @@ _In X::getData:_
         `H_ASSERT( date != Core::undefinedIndex(), "Date required for atmospheric X" );`
         `returnval = X.get( date );`
 
-If setting a new variable, see documentation for adding a new variable
+If setting a new variable, see  [documentation on adding a new variable](AddNewVariable)
 
 _In X::run:_  
 

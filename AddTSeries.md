@@ -1,14 +1,13 @@
-tseries - stores information as a time series -  value and date
-unitval - not associated with a specific date/time
 
+tseries - the basic time series data type  
+unitval - a very basic units system for numbers
 
-In component X
-
-set in X.hpp
-
-	unitval X
-	or 
-	tseries<unitval> X
+Step One:
+------------
+In component X.hpp:  
+unitval X  
+or   
+tseries<unitval> X  
 
 in x.cpp under init or the conctructor
 	if a tseries, allow for interpolation

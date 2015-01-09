@@ -35,3 +35,8 @@ set the variable to a tseries in this order - (runToDate, unitval)
 
 in order to print to the log file:   
 ` H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " X concentraion = " << X.get( runToDate ) << std::endl;`
+
+Step three
+----------
+If another component calls this new tseries variable:  
+`X = core->sendMessage( M_GETDATA, D_ATMOSPHERIC_X, message_data( runToDate ) ).value( U_X);`

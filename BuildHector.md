@@ -50,7 +50,7 @@ The Hector makefiles look for the required libraries (above) in certain default
 locations, but those defaults can be overridden by setting the
 environment variables described below.
 
-## Boost
+### Boost
 
 Environment variables:
 

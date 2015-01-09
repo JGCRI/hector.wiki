@@ -3,8 +3,16 @@ Welcome to the Hector Wiki!
 
 Science
 --------------------
-* one
-* two
+* A general summary of the science behind Hector.
+* The model's terrestrial carbon cycle.
+* The model's ocean.
+
+Model philosophy
+--------------------
+* KISS.
+* Open source.
+* Object oriented.
+* Fast.
 
 Building and running Hector
 --------------------

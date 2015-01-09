@@ -50,7 +50,7 @@ The Hector makefiles look for the required libraries (above) in certain default
 locations, but those defaults can be overridden by setting the
 environment variables described below.
 
-### Boost
+**Boost**
 
 Environment variables:
 
@@ -66,7 +66,8 @@ alone. If you unpacked it somewhere else, or if you changed the name
 of the directory that was created when you unpacked it, then you will
 need to set this variable explicitly.
 
-# GNU Scientific Library (GSL)
+**GNU Scientific Library (GSL)**
+
 The default
 install location is /usr/local, and that is also the default for
 Hector. Therefore, if you use the GSL default installation procedure,
@@ -80,10 +81,12 @@ Environment variables:
     Set this variable to the same install directory that you used when you
     configured GSL.
 
-# Google Test Framework (gtest)
+**Google Test Framework (gtest)**
+
 TODO. This is not required to run Hector.
 
-# Shared Library Search Path
+**Shared Library Search Path**
+
 Some of the libraries used by Hector (such as the GSL) will be
 compiled into shared libraries that will loaded at run time. It is
 best if these libraries are in directories that are part of your
@@ -101,7 +104,8 @@ to the environment variable `LD_LIBRARY_PATH`.  Try not to use this approach if 
 can help it because it can cause some conflicts with other software on your system.
 Instead, ask your system administrator if ldconfig is right for you.
 
-# Building Hector
+**Building Hector**
+
 Once the necessary libraries are installed, change to the top-level
 Hector directory and type `make hector`. The hector executable will
 be built in the `source/` subdirectory. If you ever need to rebuild,

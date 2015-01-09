@@ -17,7 +17,7 @@ You will need to download and follow the Boost README instructions. Hector has b
 Installing and building - Mac OS X
 ---------------------------------
 
-Hector has been built and tested with Mac OS 10.8.5 and 10.10.x (Yosemite). The project files, if you choose to use them, are for Xcode 5.1.1.
+Hector has been built and tested with Mac OS 10.8.5 and 10.10 (Yosemite). The project files, if you choose to use them, are for Xcode 5.1.1.
 
 * Download and install *Boost* and *GSL*, following instructions above.
 

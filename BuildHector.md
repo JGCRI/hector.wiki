@@ -24,7 +24,7 @@ These directions assume a basic familiarity with Xcode and Mac OS X software ins
 * Download the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or check out the repository using Git.
 * From Xcode, open the project file in `project_files/Xcode/hector.cxodeproj`.
 * Build the project. See below if you encounter errors.
-* Change the current Scheme settings (Scheme->Edit Scheme) to reflect the current working directory (*Options* tab, e.g. "~/Desktop/hector-master"), and add a command-line argument (*Arguments* tab, e.g. "input/hector_rcp45.ini").
+* Change the current Scheme settings (Scheme->Edit Scheme) and add a command-line argument (*Arguments* tab, e.g. "input/hector_rcp45.ini").
 * Run!
 
 Xcode Build Settings to check/change if you encounter build errors:

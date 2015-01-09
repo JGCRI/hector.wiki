@@ -14,12 +14,16 @@ You will need to download and follow the Boost README instructions. Hector has b
 
 * *OPTIONAL*: Googletest framework. TODO.
 
-Installing and building - Mac OS X
+Installing and building - Mac OS X (Xcode)
 ---------------------------------
-
-Hector has been built and tested with Mac OS 10.8.5 and 10.10 (Yosemite). The project files, if you choose to use them, are for Xcode 5.1.1.
-
+* Install Xcode, if necessary. Hector has been built and tested with Mac OS 10.8.5 and 10.10 (Yosemite). The project files, if you choose to use them, are for Xcode 5.1.1.
 * Download and install *Boost* and *GSL*, following instructions above.
+* Download the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or check out the repository using Git.
+* Open the project file in `project_files/Xcode/hector.cxodeproj`.
+* Build the project.
+* Change the current Scheme settings (Scheme->Edit Scheme) to reflect the current working directory (Options tab, e.g. "~/Desktop/hector-master"), and add a command-line argument (Arguments tab, e.g. "ini/hector_rcp45.ini").
+* Run!
+
 
 Xcode Build Settings to check/change:
 * Architectures-Base SDK: OS X 10.8 [or OS X version on machine] 
@@ -33,7 +37,10 @@ Xcode Build Settings to check/change:
 
 Installing and building - Windows
 ---------------------------------
-Installing and building - Windows
+* Install Visual Studio, if necessary.
+* Download and install *Boost* and *GSL*, following instructions above.
+* Download the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or check out the repository using Git.
+* TODO
 
 Installing and building - Linux
 ---------------------------------

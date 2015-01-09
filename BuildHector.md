@@ -14,25 +14,28 @@ You will need to download and follow the Boost README instructions. Hector has b
 
 * *OPTIONAL*: Googletest framework. TODO.
 
+
 Installing and building - Mac OS X (Xcode)
 ---------------------------------
-* Install Xcode, if necessary. Hector has been built and tested with Mac OS 10.8.5 and 10.10 (Yosemite). The project files, if you choose to use them, are for Xcode 5.1.1.
-* Download and install *Boost* and *GSL*, following instructions above.
+
+These directions assume a basic familiarity with Xcode and Mac OS X software installation. (If you're going to use `make` and not Xcode, see Linux directions below.)
+
+* Install [Xcode](https://developer.apple.com/xcode/downloads/) if necessary. Hector has been built and tested with Mac OS 10.8.5 ~~and 10.10 (Yosemite)~~. The project files, if you choose to use them, are for Xcode 5.1.1.
+* Download and install Boost and GSL, following instructions above.
 * Download the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or check out the repository using Git.
-* Open the project file in `project_files/Xcode/hector.cxodeproj`.
-* Build the project.
-* Change the current Scheme settings (Scheme->Edit Scheme) to reflect the current working directory (Options tab, e.g. "~/Desktop/hector-master"), and add a command-line argument (Arguments tab, e.g. "ini/hector_rcp45.ini").
+* From Xcode, open the project file in `project_files/Xcode/hector.cxodeproj`.
+* Build the project. See below if you encounter errors.
+* Change the current Scheme settings (Scheme->Edit Scheme) to reflect the current working directory (*Options* tab, e.g. "~/Desktop/hector-master"), and add a command-line argument (*Arguments* tab, e.g. "input/hector_rcp45.ini").
 * Run!
 
-
-Xcode Build Settings to check/change:
-* Architectures-Base SDK: OS X 10.8 [or OS X version on machine] 
-* Build Options-Compiler for C/C++/Objective-C: Default compiler (Apple LLVM 5.1)
-* Search Paths-Header Search Paths: "/usr/local/include /usr/local/lib/boost_1_52_0/"
-* Search Paths-Library Search Paths: "/usr/local/lib/"
-* LLVM-Language-C++-C++ Standard Library: libc++ (LLVM C++ standard library with C++11 support)
-* Linking-Other Linker Flags: "-lgsl -lgslcblas -lm"
-* User-Defined: "GCC_MODEL_TUNING" defined as "G5"
+Xcode Build Settings to check/change if you encounter build errors:
+* *Architectures-Base SDK*: OS X 10.8 [or OS X version on machine] 
+* *Build Options-Compiler for C/C++/Objective-C*: Default compiler (Apple LLVM 5.1)
+* *Search Paths-Header Search Paths*: "/usr/local/include /usr/local/lib/boost_1_52_0/" [or other header directories]
+* *Search Paths-Library Search Paths*: "/usr/local/lib/" [or other library directories]
+* *LLVM-Language-C++-C++ Standard Library*: libc++ (LLVM C++ standard library with C++11 support)
+* *Linking-Other Linker Flags*: "-lgsl -lgslcblas -lm"
+* *User-Defined*: "GCC_MODEL_TUNING" defined as "G5"
 
 
 Installing and building - Windows

@@ -9,8 +9,7 @@ Hector uses only the parts of Boost that are implemented as header libraries (i.
 contained in header files that are included and compiled with the Hector source). Therefore, all you need to 
 do to set up Boost is to download and extract it. Hector has been tested with, and is currently using, Boost version 1_52_0.
 
-* *REQUIRED*: Gnu Scientific Library. A numerical library for C and C++, available at http://www.gnu.org/software/gsl/. 
-You will need to download and follow the Boost README instructions. Hector has been tested with GSL version 1.16.
+* *REQUIRED*: Gnu Scientific Library. A numerical library for C and C++, available at http://www.gnu.org/software/gsl/. You will need to download and follow the Boost README instructions. You will need to compile and install the GSL. To do this, unpack the GSL tar file in the location of your choice. Follow the setup instructions in the GSL README file. Briefly, they comprise three steps:  `./configure`, `make`, and `make install`. You will need to have root (superuser) privilege to perform the last step, unless you choose an install directory somewhere under your own home directory (see the GSL README for instructions on how to do this).  Hector has been tested with, and is currently using, GSL version 1.16.
 
 * *OPTIONAL*: Googletest framework. TODO.
 
@@ -51,16 +50,11 @@ The Hector makefiles look for the required libraries (above) in certain default
 locations, but those defaults can be overridden by setting the
 environment variables described below.
 
-## Boost
-Hector uses only the parts of Boost that are implemented as header
-libraries (i.e., all of the code is contained in header files that are
-included and compiled with the Hector source; you do not need to link
-to any precompiled libraries). Therefore, all you need to do to set
-up Boost is to download it and extract it from its tar file. 
+# Boost
 
 Environment variables:
 
-* BOOSTVERSION (default: `1_45_0`). The Boost version will appear in the name of the tar file you downloaded. It is used only to determine the default installation
+* BOOSTVERSION (default: `1_52_0`). The Boost version will appear in the name of the tar file you downloaded. It is used only to determine the default installation
 directory (see below). If you override the default installation
 directory, then you can ignore this variable
 
@@ -72,14 +66,8 @@ alone. If you unpacked it somewhere else, or if you changed the name
 of the directory that was created when you unpacked it, then you will
 need to set this variable explicitly.
 
-## GNU Scientific Library (GSL)
-You will need to compile and install the GSL. To do this, unpack the
-GSL tar file in the location of your choice. Follow the setup
-instructions in the GSL README file. Briefly, they comprise three
-steps:  `./configure`, `make`, and `make install`. You will need to
-have root (superuser) privilege to perform the last step, unless you
-choose an install directory somewhere under your own home directory
-(see the GSL README for instructions on how to do this). The default
+# GNU Scientific Library (GSL)
+The default
 install location is /usr/local, and that is also the default for
 Hector. Therefore, if you use the GSL default installation procedure,
 you will not need to override the Hector defaults. If you choose to
@@ -92,10 +80,10 @@ Environment variables:
     Set this variable to the same install directory that you used when you
     configured GSL.
 
-## Google Test Framework (gtest)
+# Google Test Framework (gtest)
 TODO. This is not required to run Hector.
 
-## Shared Library Search Path
+# Shared Library Search Path
 Some of the libraries used by Hector (such as the GSL) will be
 compiled into shared libraries that will loaded at run time. It is
 best if these libraries are in directories that are part of your
@@ -113,7 +101,7 @@ to the environment variable `LD_LIBRARY_PATH`.  Try not to use this approach if 
 can help it because it can cause some conflicts with other software on your system.
 Instead, ask your system administrator if ldconfig is right for you.
 
-## Building Hector
+# Building Hector
 Once the necessary libraries are installed, change to the top-level
 Hector directory and type `make hector`. The hector executable will
 be built in the `source/` subdirectory. If you ever need to rebuild,

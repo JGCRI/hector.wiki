@@ -7,7 +7,7 @@ will need to download and install these libraries on your system. These include:
 * *REQUIRED*: Boost. Free peer-reviewed portable C++ source libraries, available at http://www.boost.org/. 
 Hector uses only the parts of Boost that are implemented as header libraries (i.e., all of the code is 
 contained in header files that are included and compiled with the Hector source). Therefore, all you need to 
-do to set up Boost is to download and extract it. Hector has been tested with Boost version 1_45_0.
+do to set up Boost is to download and extract it. Hector has been tested with, and is currently using, Boost version 1_52_0.
 
 * *REQUIRED*: Gnu Scientific Library. A numerical library for C and C++, available at http://www.gnu.org/software/gsl/. 
 You will need to download and follow the Boost README instructions. Hector has been tested with GSL version 1.16.
@@ -16,7 +16,20 @@ You will need to download and follow the Boost README instructions. Hector has b
 
 Installing and building - Mac OS X
 ---------------------------------
-Installing and building - Mac OS X
+
+Hector has been built and tested with Mac OS 10.8.5 and 10.10.x (Yosemite). The project files, if you choose to use them, are for Xcode 5.1.1.
+
+* Download and install *Boost* and *GSL*, following instructions above.
+
+Xcode Build Settings to check/change:
+* Architectures-Base SDK: OS X 10.8 [or OS X version on machine] 
+* Build Options-Compiler for C/C++/Objective-C: Default compiler (Apple LLVM 5.1)
+* Search Paths-Header Search Paths: "/usr/local/include /usr/local/lib/boost_1_52_0/"
+* Search Paths-Library Search Paths: "/usr/local/lib/"
+* LLVM-Language-C++-C++ Standard Library: libc++ (LLVM C++ standard library with C++11 support)
+* Linking-Other Linker Flags: "-lgsl -lgslcblas -lm"
+* User-Defined: "GCC_MODEL_TUNING" defined as "G5"
+
 
 Installing and building - Windows
 ---------------------------------

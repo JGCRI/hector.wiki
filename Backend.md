@@ -7,18 +7,19 @@ op.R, op_parser.R, and op_grapher.R
 
 Second
 ----------
-Make an experiment specific script that will process all of the Hector, CMIP5, and MAGICC data and save in a csv file.
+Make an experiment specific script that will process all of the Hector, CMIP5, and MAGICC data and save in a csv file.  
 
-# SPECIFY FILES AND SCENARIOS
+For example:   
+Specify the input files and the scenarios  
 INFILES <- c("outputstream_rcp26.csv","outputstream_rcp45.csv","outputstream_rcp60.csv", "outputstream_rcp85.csv")
 
-SCENARIOS <-c("rcp26","rcp45","rcp60", "rcp85")
+SCENARIOS <-c("rcp26","rcp45","rcp60", "rcp85")  
 COMPARISON_DATA <- "C:/Users/hart428/Documents/GitHub/hector/output/comparison_data/GMD_2014/"
 
-# CALL OP.R TO READ IN MODEL RESULTS AND SUPPLEMENTARY DATA
-source( "/hector/output/op.R" )	 # read in data, etc.  
+Call op.R which will read in the model results and any supplementary data  
+source( "/hector/output/op.R" )	 # read in data, etc.   
 
-#save d in a large csv to be used in figures.R  
+Save the dataframe (d) in a large csv file to be used in figures.R  
 write.table(d, file="hector_data.csv", row.names=F)
 
 

@@ -1,4 +1,4 @@
-Reproducing the figures using R found with the Hartin et al., (2015) GMD study.  
+A simple guide for reproducing the figures using R found with the Hartin et al., (2015) GMD study.  
 
 First
 -------

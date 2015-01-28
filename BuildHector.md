@@ -54,22 +54,24 @@ environment variables described below.
 
 Environment variables:
 
-* BOOSTVERSION (default: `1_52_0`). The Boost version will appear in the name of the tar file you downloaded. It is used only to determine the default installation
-directory (see below). If you override the default installation
-directory, then you can ignore this variable
-
 * BOOSTROOT (default `$(HOME)/src/boost_$(BOOSTVERSION)`).
 This variable should contain the full name of the directory created
 when you unpacked Boost. If you unpacked Boost in `$(HOME)/src`, then
-all you need to do is set the BOOSTVERSION variable and leave this everything else
-alone. If you unpacked it somewhere else, or if you changed the name
+all you need to do is set the `BOOSTVERSION` variable (*q.v.* below) and leave this variable
+at its default value. If you unpacked Boost somewhere else, or if you changed the name
 of the directory that was created when you unpacked it, then you will
-need to set this variable explicitly.
+need to set this variable explicitly. 
+
+* BOOSTVERSION (default: `1_52_0`). This variable should contain the
+version number of the version of Boost that you installed.  The
+version number will appear in the name of the tar file you
+downloaded. The `BOOSTVERSION` variable is used in the default value of `BOOSTROOT` to determine the default installation
+directory. If you override the default value of `BOOSTROOT` you can ignore this variable.
 
 **GNU Scientific Library (GSL)**
 
 The default
-install location is /usr/local, and that is also the default for
+install location for GSL is /usr/local, and that is also the default for
 Hector. Therefore, if you use the GSL default installation procedure,
 you will not need to override the Hector defaults. If you choose to
 install GSL somewhere else, use the environment variable below to indicate

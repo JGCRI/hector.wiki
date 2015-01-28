@@ -14,7 +14,7 @@ Specify the input files and the scenarios
 INFILES <- c("outputstream_rcp26.csv","outputstream_rcp45.csv","outputstream_rcp60.csv", "outputstream_rcp85.csv")
 
 SCENARIOS <-c("rcp26","rcp45","rcp60", "rcp85")  
-COMPARISON_DATA <- "C:/Users/hart428/Documents/GitHub/hector/output/comparison_data/GMD_2014/"
+COMPARISON_DATA <- "/hector/output/comparison_data/GMD_2014/"
 
 Call op.R which will read in the model results and any supplementary data  
 source( "/hector/output/op.R" )	 # read in data, etc.   

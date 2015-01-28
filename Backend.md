@@ -24,6 +24,7 @@ write.table(d, file="hector_data.csv", row.names=F)
 
 Third  
 ------
-
+Open figures_GMD2015.R and specify the location of the input file and the output directory at the top. 
+Figures will be generated along with correlation tables for each figure. 
 
 

@@ -12,6 +12,7 @@ add to set data:
 } else if( varName == D_MAX_HEAT_UPTAKE_EFF ) {
             H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );
             k_max.set( lexical_cast<double>( data.value_str ), U_W_M2_K );  
+
 add to component data.hpp
-#define D_MAX_HEAT_UPTAKE_EFF  "k_max"
+define D_MAX_HEAT_UPTAKE_EFF  "k_max"
 

@@ -11,9 +11,6 @@ do to set up Boost is to download and extract it. Hector requires Boost version 
 
 * *REQUIRED*: Gnu Scientific Library. A numerical library for C and C++, available at http://www.gnu.org/software/gsl/. You will need to download and follow the Boost README instructions. You will need to compile and install the GSL. To do this, unpack the GSL tar file in the location of your choice. Follow the setup instructions in the GSL README file. Briefly, they comprise three steps:  `./configure`, `make`, and `make install`. You will need to have root (superuser) privilege to perform the last step, unless you choose an install directory somewhere under your own home directory (see the GSL README for instructions on how to do this).  Hector has been tested with, and is currently using, GSL version 1.16.
 
-* *OPTIONAL*: Googletest framework. TODO.
-
-
 Installing and building - Mac OS X (Xcode)
 ---------------------------------
 
@@ -82,10 +79,6 @@ Environment variables:
 * GSLROOT (default: `/usr/local`).
     Set this variable to the same install directory that you used when you
     configured GSL.
-
-**Google Test Framework (gtest)**
-
-TODO. This is not required to run Hector.
 
 **Shared Library Search Path**
 

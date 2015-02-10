@@ -16,9 +16,10 @@ Model philosophy
 
 Building and running Hector
 --------------------
-* Learn how to [[build Hector from source|BuildHector]].
-* Learn about Hector's [version numbering](VersionNumbers).
-* Learn how to run the model [backend](Backend) written in [R](http://cran.r-project.org).
+* How to [[build Hector from source|BuildHector]].
+* About Hector's [version numbering](VersionNumbers).
+* How to use the model [backend](Backend) written in [R](http://cran.r-project.org).
+* Running Hector subject to [constraints](Constraints).
 
 Programming topics
 --------------------

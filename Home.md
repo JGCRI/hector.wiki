@@ -9,9 +9,10 @@ Science
 
 Model philosophy
 --------------------
-* KISS.
-* Open source.
-* Object oriented.
+* Complexity only where warranted.
+* Open source: all code freely available.
+* Clean, modern, object-oriented code.
+* Flexible: model components, outputs, inputs can be changed.
 * Fast.
 
 Building and running Hector

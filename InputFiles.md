@@ -39,7 +39,7 @@ Section (component)     | Property     | Units   | Notes
                         | endDate      | Year    |
                         | *do_spinup*  | 0/1     | Defaults to 1 (TRUE)
                         | *max_spinup* | Numeric | Defaults to 1000
-**carbon-cycle-solver** | eps_abs      | Numeric | Solution tolerance, Pg C; see GSL documentation
-                        | eps_rel      | Numeric | Solution tolerance; see GSL documentation
+**carbon-cycle-solver** | eps_abs      | Numeric | Solution tolerance, Pg C; see [GSL documentation](https://www.gnu.org/software/gsl/manual/html_node/Ordinary-Differential-Equations.html#Ordinary-Differential-Equations)
+                        | eps_rel      | Numeric | Solution tolerance; see [GSL documentation](https://www.gnu.org/software/gsl/manual/html_node/Ordinary-Differential-Equations.html#Ordinary-Differential-Equations)
                         | dt           | Numeric | Default timestep; see GSL documentation
                         | eps_spinup   | Numeric | Spinup tolerance (drift), Pg C

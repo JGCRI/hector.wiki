@@ -30,7 +30,13 @@ In this case, the `input/emissions/RCP45_emissions.csv` file is parsed and the d
 
 # List of model parameters
 
-TODO.
+*Italicized* properties are optional.
+
+Section       | Property     | Units | Notes
+--------------|--------------|-------|-----------
+**core**      | run_name     | Text  | 
+              | startDate    | Year  |
+              | endDate      | Year  |
 
 
 

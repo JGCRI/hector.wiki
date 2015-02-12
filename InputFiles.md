@@ -32,11 +32,14 @@ In this case, the `input/emissions/RCP45_emissions.csv` file is parsed and the d
 
 *Italicized* properties are optional.
 
-Section       | Property     | Units | Notes
---------------|--------------|-------|-----------
-**core**      | run_name     | Text  | 
-              | startDate    | Year  |
-              | endDate      | Year  |
+Section (component) | Property     | Units   | Notes
+--------------------|--------------|---------|-----------
+**core**            | run_name     | Text    | 
+                    | startDate    | Year    |
+                    | endDate      | Year    |
+                    | *do_spinup*  | 0/1     | Defaults to 1 (TRUE)
+                    | *max_spinup* | Numeric | Defaults to 1000
+
 
 
 

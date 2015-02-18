@@ -9,17 +9,18 @@ In hector.ini under the corresponding component add variable
 In hpp file of component add variable as tseries/unitval/double/etc. 
 
 In component_data.hpp define the variables that are being added
-	Ex: #define D_ATMOSPHERIC_SO2 "SN"
+	Ex: `#define D_ATMOSPHERIC_SO2 "SN"`
 	These names do *not* have to match internal component variables but 
 	the ini definition *has to* match what appears in quotes
 
 In the component file .cpp 
 	under init, need to register the Capability
-	core->registerCapability( D_ATMOSPHERIC_SO2, getComponentName() );
+	`core->registerCapability( D_ATMOSPHERIC_SO2, getComponentName() );`
 
 In cpp file of component, under getData and setData, add the new variables in before the Error message 
 NOTE: see tseries documentation for more information on getData
 
+```C++
 	(getData)
 	else if( varName == D_ATMOSPHERIC_SO2 ) {
        
@@ -32,10 +33,10 @@ NOTE: see tseries documentation for more information on getData
    
         SN.set( lexical_cast<double>( value ), U_GG );
         }
-
+```
 
 If this variable is called in another component.
 	For example if adding in a variable within the focing component
-        Ex: unitval SN = core->getData( D_ATMOSPHERIC_SO2, runToDate);
+        Ex: `unitval SN = core->getData( D_ATMOSPHERIC_SO2, runToDate);`
 
 If this variable is a unitval, the new unitval needs to appear in the unitval.hpp file.

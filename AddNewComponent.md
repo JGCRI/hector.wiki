@@ -23,15 +23,19 @@ Make sure that you `#include X.hpp`.
 _In the constructor_  
 If the variable is a tseries, add all of the variables allowing for interpolation and their corresponding names
 	
+```C++
 	XComponent::XComponent() {
 	    X_emissions.allowInterp( true ); 
 	    X_emissions.name = X_COMPONENT_NAME; 
+```
 
 _In X::init_  
 Inform the core what data the component can provide (*registerCapability*) and what data the component depends on (*registerDependency*)
 
+```C++
 	core->registerCapability( D_ATMOSPHERIC_X, getComponentName() );
 	core->registerDependency( D_LIFETIME_X, getComponentName() );
+```
 
 _In X::setData_  
 Set the data that are used as inputs within this component, typically coming from the ini file.  [[For examples of tseries vs. unitvals in setData|AddTSeries]].
@@ -42,7 +46,9 @@ TODO: describe
 _In X::run_
 The run method contains the equations and code used in this component.  Here is where you would want a log statement, written out to the component's log.
 
+```C++
 `H_LOG( logger, Logger::DEBUG ) << "Year " << runToDate << " X concentration = " << X.get( runToDate ) << std::endl;`
+```
 
 TODO: mention spinup flag return.
 
@@ -75,12 +81,15 @@ _In component_data.hpp_
 	`#define D_ATMOSPHERIC_X      "X"`
 
 _In csv_outputstream_visitor.cpp_  
-	`#include 'components/xcomponent.hpp' ` 
+
+```C++
+`#include 'components/xcomponent.hpp' ` 
          
-	void CSVOutputStreamVisitor::visit( XComponent* c ) {
-   	if( !core->outputEnabled( c->getComponentName() ) && !in_spinup ) return;
-	STREAM_MESSAGE_DATE( csvFile, c, D_X_COMPONENT, current_date );
-	}
+void CSVOutputStreamVisitor::visit( XComponent* c ) {
+    if( !core->outputEnabled( c->getComponentName() ) && !in_spinup ) return;
+    STREAM_MESSAGE_DATE( csvFile, c, D_X_COMPONENT, current_date );
+}
+```
 
 _In csv_outputsream_visitor.hpp_  
 	under public  

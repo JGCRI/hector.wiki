@@ -4,8 +4,8 @@ Welcome to the Hector Wiki!
 Science
 --------------------
 * Simple climate models play an integral role in policy and scientific communities. They are used for climate mitigation scenarios within integrated assessment models, complex climate model emulation, and uncertainty analyses.
-* Hector has three main carbon pools: an atmosphere, land, and ocean. The model's terrestrial carbon cycle includes respiration and primary production, accommodating arbitrary geographic divisions into, e.g., ecological biomes or political units.
-* Hector actively solves the inorganic carbon system in the surface ocean, directly calculating air–sea fluxes of carbon and ocean pH. Hector reproduces the global historical trends of atmospheric [CO2] and surface temperatures.
+* Hector has three main carbon pools: an [atmosphere](Atmosphere), land, and ocean. The model's [terrestrial](Terrestrial) carbon cycle includes respiration and primary production, accommodating arbitrary geographic divisions into, e.g., ecological biomes or political units.
+* Hector actively solves the inorganic carbon system in the surface [ocean](Ocean), directly calculating air–sea fluxes of carbon and ocean pH. Hector reproduces the global historical trends of atmospheric [CO2] and surface temperatures.
 
 Model philosophy
 --------------------

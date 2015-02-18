@@ -6,7 +6,7 @@ Creating a variable with associated unit
 --------------
 
 Two ways to create a `unitval`:
-```
+```C++
 unitval x(1, U_PGC);  // x now holds 1 petagram of carbon
 unitval y;
 y.set(2, U_CO2_PPMV);
@@ -16,18 +16,18 @@ Doing math
 --------------
 
 The `unitval` class supports basic mathematical operations.
-```
+```C++
 // assume that y and z are already defined unitvals
-unitval x = y + z;  # y and z must have identical units or an error is thrown
-unitval x = y * 2.0;  # multiplying by a constant always works
+unitval x = y + z;  // y and z must have identical units or an error is thrown
+unitval x = y * 2.0;  // multiplying by a constant always works
 ```
 
 Extracting a `unitval` value
 --------------
 Internally within components, we often simply want to work with numbers, extracting them from `unitval` objects. This is straightforward, but first we have to 'prove' that we know the correct units:
 
-```
-double x = y.value(U_PGC); # we assert that y's units are petagrams C
+```C++
+double x = y.value(U_PGC); // we assert that y's units are petagrams C
 ```
 
 When is `unitval` required?
@@ -44,8 +44,8 @@ In input files.
 
 TODO.
 
-```
-if( varName == D_PREINDUSTRIAL_N2O ) {`
-            `H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );`
-            `N0 = unitval::parse_unitval( data.value_str, data.units_str, U_PPBV_N2O );`
+```C++
+if( varName == D_PREINDUSTRIAL_N2O ) {
+    H_ASSERT( data.date == Core::undefinedIndex() , "date not allowed" );
+    N0 = unitval::parse_unitval( data.value_str, data.units_str, U_PPBV_N2O );
 ```

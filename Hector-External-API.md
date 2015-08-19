@@ -35,6 +35,12 @@ Then run `make hector-api` to build the example.  From the top-level hector dire
 
 ## Using the API
 
+Hector classes are all contained in the `Hector::` namespace.  The classes needed to use the Hector API are:
+
+* `Hector::Core`  This is the master controller that mediates all interactions between Hector components and with outside code.  
+* `Hector::message_data`  Structure for sending data to Hector components
+* `Hector::unitval`  Structure for representing a numerical value with attached units
+
 ### Initialization
 
 ### Setting Emissions

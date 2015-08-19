@@ -9,10 +9,11 @@ The Hector external API allows another program to execute one or more Hector run
 * Retrieve current concentrations and forcings.
 
 There are many ways these capabilities can be used, but our examples will concentrate on one work flow that will be interesting to integrated assessment (IA) model users:
-1. Set up Hector.
-2. Run up to the start date of the IA model using stored historical emissions.
-3. Run an IA model step.
-4. Set Hector emissions from the IA model outputs.
-5. Run Hector to the start of the next IA model step.
-6. Read Hector outputs.
-7. Repeat steps 3-6 until the desired end date is reached.
+
+1. Set up Hector.  
+2. Run up to the start date of the IA model using stored historical emissions.  
+3. Run an IA model step.  
+9. Set Hector emissions from the IA model outputs.  
+5. Run Hector to the start of the next IA model step.  
+6. Read Hector outputs.  
+7. Repeat steps 3-6 until the desired end date is reached.  

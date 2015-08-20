@@ -35,13 +35,49 @@ Then run `make hector-api` to build the example.  From the top-level hector dire
 
 ## Using the API
 
-Hector classes are all contained in the `Hector::` namespace.  The classes needed to use the Hector API are:
+Hector classes are (with one exception) contained in the `Hector::` namespace.  The classes needed to use the Hector API are:
 
-* `Hector::Core`  This is the master controller that mediates all interactions between Hector components and with outside code.  
-* `Hector::message_data`  Structure for sending data to Hector components
-* `Hector::unitval`  Structure for representing a numerical value with attached units
+* `Hector::Core`  Master controller that mediates all interactions between Hector components and with outside code.  
+* `Hector::unitval`  Structure for representing a numerical value with attached units.  Values that you send to and receive from Hector will be packaged in this structure.
+* `Hector::message_data`  Structure for holding messages for Hector components.  A message_data can hold a variety of different message types, but for messages from outside of Hector a message will be either a date (for retrieving data from a component), or a date paired with a `unitval` (for sending data to a component).
+* `Hector::Logger`  Hector's logging class.  You only need to deal with this if you want to attach loggers to Hector components.
+* `Hector::INIToCoreReader` Helper class used during initialization.  
+* `Hector::CSVOutputStreamVisitor` Class that formats and writes Hector's output.  You will only need this if you want Hector to produce its native output.  If you are planning on retrieving data from Hector and using your code's output mechanism, you can skip it.
+* `h_exception` Exception class.  If something goes wrong Hector will throw this class as an exception.
 
 ### Initialization
+
+The general procedure for initialization is:
+
+1. Create an instance of `Hector::core`.
+2. Initialize the core.
+2. Read and parse the configuration (INI) file.
+3. *(Optionally)* Attach an output stream visitor to Hector.
+4. Set the core ready to run.  
+
+All together, the procedure looks like this:
+
+```C++
+Hector::Core hcore;          // create the core
+hcore.init();                // run init method
+
+// create the INI reader:
+Hector::INIToCoreReader coreParser(&hcore);
+// use it to parse an input file:
+coreParser.parse("input/myinput.ini");
+
+/* This next part is OPTIONAL.  You only have to do it if you  want Hector's native output */
+// set up an output file stream
+std::ofstream ofile("output/my-hector-outputstream.csv");
+// The output stream visitor formats and creates the output.  It needs
+// the output stream we just created.
+Hector::CSVOutputStreamVisitor hcosv(&ofile, true);
+// Add the visitor to the core
+hcore.addVisitor(&hcosv);
+/* END of the OPTIONAL part */
+
+hcore.prepareToRun();         // prepare Hector to run
+```
 
 ### Setting Emissions
 
@@ -50,6 +86,8 @@ Hector classes are all contained in the `Hector::` namespace.  The classes neede
 ### Retrieving Data
 
 ### Shutdown
+
+### Exceptions
 
 ## Building and Running Your Code
 

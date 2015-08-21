@@ -38,7 +38,7 @@ Then run `make hector-api` to build the example.  From the top-level hector dire
 Hector classes are (with one exception) contained in the `Hector::` namespace.  The classes needed to use the Hector API are:
 
 * `Hector::Core`  Master controller that mediates interactions between Hector components and with outside code.  
-* `Hector::unitval`  Structure for representing a numerical value with attached units.  Values that you send to and receive from Hector will be packaged in this structure.
+* `Hector::unitval`  Structure for representing a numerical value with attached units.  Values that you send to and receive from Hector will be packaged in this structure.  The `unitval` class has an implicit conversion to double defined, which strips off the unit and returns the numerical value.  Writing a `unitval` to a `std::ostream` writes both the value and the unit (e.g. `12345 Tg`).
 * `Hector::message_data`  Structure for holding messages for Hector components.  A message_data can hold a variety of different message types, but for messages from outside of Hector a message will be either a date (for retrieving data from a component), or a date paired with a `unitval` (for sending data to a component).
 * `Hector::Logger`  Hector's logging class.  You only need to deal with this if you want to attach loggers to Hector components.
 * `Hector::INIToCoreReader` Helper class used during initialization.  

@@ -101,13 +101,64 @@ hcore.sendMessage(M_SETDATA, D_ANTHRO_EMISSIONS, msg);
 ```
 You can ignore the return value from `sendMessage()` in this case, since the purpose of the message is to set data, not retrieve it.
 
+Emissions set using this method overwrite any previously existing emissions for the same time and gas specified in the message.  This includes any emissions that were configured from the INI file.  As a result, it is safe to read a complete set of emissions from the INI file (e.g., by using one of the packaged configurations) and replace the emissions as needed.  Note, however, that the emissions data packaged with Hector are provided annually.  Therefore, if your model generates emissions at time steps of greater than one year, you will have to make certain to overwrite the emissions at years in between your model's time steps, or you will get unexpected results.
+
 ### Running the Model
+
+To run the model, call the `Hector::Core::run` method:
+```
+hcore.run(stopYear);
+```
+The calculation will start at the start year configured in the INI file and will up to *and including* `stopYear`.  The practical upshot of this is that you should set the emissions for all years up to the desired stop year before calling `run()`.  
+
+Subsequent calls will resume where the previous run left off and run up through the new stop year, so the following workflow is supported:
+```C++
+for(double year=model_start; year<=model_end; year+=model_timestep) {
+  // run your model here...
+  // set emissions from your model into Hector here...
+  hcore.run(year);
+  // get Hector results and do something with them here...
+}
+```
+There is currently no way to make the model go backwards in time.  Attempting to run `Hector::run()` with an argument that is less than or equal to the last stop year will produce a warning but otherwise do nothing.  Running the model past the end date configured in the INI file will also produce a warning, but will run normally.  Note, however, that some of the components may use the configured end date in their calculations, and they are not guaranteed to be valid after the configured end date.  Therefore, it is safest to make sure that the end date configured in the INI file is on or after the latest date you expect to use in your run.
 
 ### Retrieving Data
 
+To retrieve results from Hector, use a *GETDATA* message.  The procedure is similar to setting emissions data; however, in this case you will not need to supply a `unitval` argument, and you will want to keep the return value, since it contains the value you were retrieving.
+```C++
+// retrieve CO2 concentration at the current model time
+Hector::unitval co2conc = hcore.sendMessage(M_GETDATA, D_ATMOSPHERIC_CO2);
+// retrieve N2O concentration at specified year
+Hector::unitval n2oconc = hcore.sendMessage(M_GETDATA, D_ATMOSPHERIC_N2O, year);
+// retrieve total forcing at current model time
+Hector::unitval rftot = hcore.sendMessage(M_GETDATA, D_RF_TOTAL);
+```
+There is a bit of inconsistency about the use of dates in these calls.  Generally, the date is forbidden for forcings, except for halocarbon forcings, where it is required.  Dates are forbidden for CO2 concentrations, but required for other gasses.  We hope to address these inconsistencies in subsequent updates.  Note that for outputs that do not allow a date to be supplied, the only way to get a value of the output for a particular date is to stop the run at that date and call `sendMessage()` to get the value for the current model time.
+
+The return value is a `unitval` structure.  These can be manipulated directly, or if they are assigned to a double, the units will be stripped off leaving only the value:
+```C++
+double globaltemp = hcore.sendMessage(M_GETDATA, D_GLOBAL_TEMP);
+double ocean_c_flux = hcore.sendMessage(M_GETDATA, D_OCEAN_CFLUX);
+```
+
 ### Shutdown
+To stop the core and delete all Hector components, call the `shutdown()` method:
+```C++
+hcore.shutdown();
+```
+Once this method is called, all further calls to methods on the Hector core will fail.  If you have instantiated more than one Hector Core, then only the core on which `shutdown()` is called will be affected.  Others will continue to operate normally.
 
 ### Exceptions
+If Hector encounters an unrecoverable error, it will throw an exception with `h_exception` as the exception argument.  This object can be passed to an `ostream` to print the function, file, and line number where the problem was detected, along with a (hopefully) descriptive message.
+```C++
+try {
+  // do some Hector calculations...
+}
+catch(const h_exception &e) {
+  std::cerr << e << std::endl;  // prints info about what went wrong
+  throw;
+}
+```
 
 ## Building and Running Your Code
 

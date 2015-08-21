@@ -161,5 +161,19 @@ catch(const h_exception &e) {
 ```
 
 ## Building and Running Your Code
+There are two things you have to do to build a model linked with Hector.  The first is to make sure that the compiler can find the `hector.hpp` include file and all of the header files included from it.  You do this by adding the Hector headers directory to your compiler's include path.  For example, if you installed Hector in /usr/src/hector, then your compile command might look something like this:
+```
+g++ -I/usr/src/hector/headers -O -c mycode.cpp
+```
+
+The second thing you have to do is to link the object files and the Hector library, `libhector.a`.  You will also need to link in the GNU Scientific Library (GSL).  Similar to the compiling step, you have to set the library search path.  You also have to add the `-l` options of each of the needed libraries.  For example, with Hector in /usr/src/hector and the GSL libraries in /usr/local/lib, the link command looks like this:
+```
+g++ -L/usr/src/hector/source -L/usr/local/lib mycode.o -lhector -lgsl -lgslcblas -lm
+```
+The Hector library is statically linked, so you won't have to worry about library load paths at runtime.  The GSL is typically dynamically linked, so you will need to make sure your executable can find the library at runtime.  See the [[Hector build instructions|BuildHector]] for advice on how to arrange this.
+
+If the build succeeds, then you should end up with an executable version of your model that you can run in your usual way.  Input will be under your code's control, so it will be up to you to supply the Hector libraries with the name of an INI file (see instructions above).  Unless you followed the instructions to create a Hector output stream, your code will also be responsible for producing whatever output you want from Hector.
 
 ## Limitations and Caveats
+* If you're using a Hector output stream, and the code can't create the output file (e.g., because the directory doesn't exist), then the output will be silently discarded.  The same is true of the Hector log files.
+* There is currently no way to rewind a Hector simulation to an earlier time.  If you want to do that, you have to shut down the Hector core and instantiate and initialize a whole new core.  The new core won't know anything about the emissions you put into the old core, so if you want it to follow the same emissions pathway up to the rewind point, your code will have to store those emissions and add them to the new core after it is initialized.  Then you can run Hector up to the point that you wanted to rewind to.

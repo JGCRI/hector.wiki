@@ -28,6 +28,7 @@ Programming topics
 * Learn how to create a new [component](AddNewComponent) or [variable](AddNewVariable) in Hector.
 * Hector internals: [unitvals](Unitvals), [time series](TimeSeries), data passing, the component API.
 * The Hector [style guide](StyleGuide).
+* Read the documentation for the [[Hector External API]] to learn how to link Hector to another model.
 
 Publications
 --------------------

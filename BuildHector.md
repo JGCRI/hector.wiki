@@ -11,6 +11,7 @@ do to set up Boost is to download and extract it. Hector requires Boost version 
 
 * *REQUIRED*: Gnu Scientific Library. A numerical library for C and C++, available at http://www.gnu.org/software/gsl/. You will need to download and follow the GSL README instructions. If you are running on Windows please see the Windows install guide below. For Linux and Mac, unpack the GSL tar file in the location of your choice. Follow the setup instructions in the GSL README file. Briefly, they comprise three steps:  `./configure`, `make`, and `make install`. You will need to have root (superuser) privilege to perform the last step, unless you choose an install directory somewhere under your own home directory (see the GSL README for instructions on how to do this).  Hector has been tested with, and is currently using, GSL version 1.16.
 
+All instructions below assume that you've downloaded the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or [cloned](http://git-scm.com/docs/git-clone) the repository.
 
 Installing and building - Mac OS X (Xcode)
 ---------------------------------
@@ -19,7 +20,6 @@ These directions assume a basic familiarity with Xcode and Mac OS X software ins
 
 * Install [Xcode](https://developer.apple.com/xcode/downloads/) if necessary. Hector has been built and tested with Mac OS 10.8.5 ~~and 10.10 (Yosemite)~~. The project files are for Xcode 5.1.1.
 * Download and install Boost and GSL, following instructions above.
-* Download the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or check out the repository using Git.
 * From Xcode, open the project file in `project_files/Xcode/hector.cxodeproj`.
 * Build the project. See below if you encounter errors.
 * Change the current Scheme settings (Scheme->Edit Scheme) and add a command-line argument (*Arguments* tab, e.g. "input/hector_rcp45.ini").
@@ -37,10 +37,6 @@ Xcode Build Settings to check/change if you encounter build errors:
 
 Installing and building - Windows
 ---------------------------------
-**Visual Studio**
-* Install Visual Studio, if necessary
-     * VS 2105, at least, doesn't install C++ by default, so do a custom install.
-
 **GNU Scientific Library (GSL)**
 * Download CMake http://cmake.org/download/
 * Clone (using Git) this repository: https://github.com/ampl/gsl to your machine. (Note errors may occur later, building with Visual Studio, if there are spaces in the full path to this directory.)
@@ -53,8 +49,11 @@ Installing and building - Windows
 * Go to the build directory, open up the `DEBUG` folder, and double click on `ALL_BUILD.vcxproj`.  This should open up the GSL project in Visual Studio. Change the VS target to Debug, and build. Close VS and repeat this step in the `RELEASE` folder.
 * At this point, there should be a `gsl` directory in the build directory which contains the GSL files you will want to include in hector. Under `Debug` and `Release` you will find the static `.lib` files as well.
 
-**Hector code and VS**
-* Download the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or clone the repository.
+**Visual Studio**
+* Install Visual Studio, if necessary
+     * VS 2105, at least, doesn't install C++ by default, so do a custom install.
+* Currently the Hector repository includes a VS project file, but not the symbolic links to the model's `source` and `headers` directories you'll need to create in `project_files\VS2015\hector` (TODO: check this path). Create them using `mklink`.
+**Downloading Hector**
 * TODO
 * Under Additional Dependencies add: gsl.lib and gslcblas.lib
 * Multi-thread C++ code generation, run time library Multi-thread DLL. Under Debug mode, click on Muti-thread DLL Debug

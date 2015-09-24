@@ -42,7 +42,7 @@ Installing and building - Windows
 * Download and install *Boost* and *GSL*.
 
 *Installing GSL*
-* download CMake http://cmake.org/download/
+* Download CMake http://cmake.org/download/
 * Check out with GIT https://github.com/ampl/gsl to some place on your machine.  WARNING I got errors later when building in Visual Studio if there were spaces in the full path to this directory.
 * Open the CMake GUI.
 * Select the source directory to the gsl you just checked out.
@@ -60,6 +60,11 @@ Installing and building - Windows
 * TODO
 * Under Additional Dependencies add: gsl.lib and gslcblas.lib
 * Multi-thread C++ code generation, run time library Multi-thread DLL. Under Debug mode, click on Muti-thread DLL Debug
+* V++ directory add library dir
+* linker general add lib directory
+* in VS: tools, option, debugging, symbols
+  * Microsoft symbols servers - cache it
+
 
 Installing and building - Linux
 ---------------------------------

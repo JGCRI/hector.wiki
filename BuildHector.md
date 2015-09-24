@@ -9,7 +9,8 @@ Hector uses only the parts of Boost that are implemented as header libraries (i.
 contained in header files that are included and compiled with the Hector source). Therefore, all you need to 
 do to set up Boost is to download and extract it. Hector requires Boost version ≥ 1_52_0.
 
-* *REQUIRED*: Gnu Scientific Library. A numerical library for C and C++, available at http://www.gnu.org/software/gsl/. You will need to download and follow the Boost README instructions. You will need to compile and install the GSL. To do this, unpack the GSL tar file in the location of your choice. Follow the setup instructions in the GSL README file. Briefly, they comprise three steps:  `./configure`, `make`, and `make install`. You will need to have root (superuser) privilege to perform the last step, unless you choose an install directory somewhere under your own home directory (see the GSL README for instructions on how to do this).  Hector has been tested with, and is currently using, GSL version 1.16.
+* *REQUIRED*: Gnu Scientific Library. A numerical library for C and C++, available at http://www.gnu.org/software/gsl/. You will need to download and follow the Boost README instructions. If you are running on Windows please see the Windows install guide below. You will need to compile and install the GSL. To do this, unpack the GSL tar file in the location of your choice. Follow the setup instructions in the GSL README file. Briefly, they comprise three steps:  `./configure`, `make`, and `make install`. You will need to have root (superuser) privilege to perform the last step, unless you choose an install directory somewhere under your own home directory (see the GSL README for instructions on how to do this).  Hector has been tested with, and is currently using, GSL version 1.16.
+
 
 Installing and building - Mac OS X (Xcode)
 ---------------------------------
@@ -37,7 +38,25 @@ Xcode Build Settings to check/change if you encounter build errors:
 Installing and building - Windows
 ---------------------------------
 * Install Visual Studio, if necessary.
-* Download and install *Boost* and *GSL*, following instructions above.
+* If using VS 2105, make sure to install C++ under custom install
+* Download and install *Boost* and *GSL*.
+
+*Installing GSL*
+* download CMake http://cmake.org/download/
+* Check out with GIT https://github.com/ampl/gsl to some place on your machine.  WARNING I got errors later when building in Visual Studio if there were spaces in the full path to this directory.
+* Open the CMake GUI.
+* Select the source directory to the gsl you just checked out.
+* Set the build directory to any where you like (I set mine to [same base path as gsl]/gsl-build).
+* Click "Configure"
+     *Note that at this point it asks about compilers.  What worked best for us was visual studio 2014 not the 64 version.
+     * It will highlight some configuration properties you may want to change.  Click the GSL_install, do not click on the shared library.
+* Click "Generate"
+* CMake will now generate and save Visual Studio project files in the build directory you specified. You can now go there and double click on ALL_BUILD.vcxproj.  This should open up all of the projects in Visual Studio. Next I:
+Changed the Target from Debug to Release
+Right clicked on the gsl project and selected Build (you could build all and that will create a bunch of test executables if you like)
+
+* After compiling if finished you will find in the build directory a "gsl" directory which contains you header files you will want to include in hector. Under Release you will find the static .lib files that can be linked to
+
 * Download the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or check out the repository using Git.
 * TODO
 

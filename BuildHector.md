@@ -34,9 +34,9 @@ Xcode Build Settings to check/change if you encounter build errors:
 * *Linking-Other Linker Flags*: "-lgsl -lgslcblas -lm"
 * *User-Defined*: "GCC_MODEL_TUNING" defined as "G5"
 
-
 Installing and building - Windows
 ---------------------------------
+
 **GNU Scientific Library (GSL)**
 * Download CMake http://cmake.org/download/
 * Clone (using Git) this repository: https://github.com/ampl/gsl to your machine. (Note errors may occur later, building with Visual Studio, if there are spaces in the full path to this directory.)
@@ -53,18 +53,13 @@ Installing and building - Windows
 * Install Visual Studio, if necessary
      * VS 2105, at least, doesn't install C++ by default, so do a custom install.
 * Currently the Hector repository includes a VS project file, but not the symbolic links to the model's `source` and `headers` directories you'll need to create in `project_files\VS2015\hector` (TODO: check this path). Create them using `mklink`.
-**Downloading Hector**
-* TODO
-* Under Additional Dependencies add: gsl.lib and gslcblas.lib
-* Multi-thread C++ code generation, run time library Multi-thread DLL. Under Debug mode, click on Muti-thread DLL Debug
-* V++ directory add library dir
-* linker general add lib directory
-* in VS: tools, option, debugging, symbols
-  * Microsoft symbols servers - cache it
-
+* If creating a new project from scratch, make sure to exclude `hector/source/input/examples`; not use precompiled headers; disable certain security warnings (see issue #117); libraries as multi-threaded DLLs; pull symbol data from Microsoft symbol servers (cached); set the working directory and command-line arguments correctly. Note some of these have to be set for each configuration (Debug and Release).
+* Under project properties, make sure the GSL and Boost directories are included in the header search path.
+* Under project properties, make sure `gsl.lib` and `gslcblas.lib` are listed as additional inputs to the linker, and the linker search directory includes wherever you've put GSL.
 
 Installing and building - Linux
 ---------------------------------
+
 The Hector makefiles look for the required libraries (above) in certain default
 locations, but those defaults can be overridden by setting the
 environment variables described below.

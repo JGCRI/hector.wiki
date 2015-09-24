@@ -38,6 +38,7 @@ Installing and building - Windows
 ---------------------------------
 
 **GNU Scientific Library (GSL)**
+
 * Download CMake http://cmake.org/download/
 * Clone (using Git) this repository: https://github.com/ampl/gsl to your machine. (Note errors may occur later, building with Visual Studio, if there are spaces in the full path to this directory.)
 * Open the CMake GUI and select the source directory - the gsl source code you downloaded.
@@ -50,10 +51,17 @@ Installing and building - Windows
 * At this point, there should be a `gsl` directory in the build directory which contains the GSL files you will want to include in hector. Under `Debug` and `Release` you will find the static `.lib` files as well.
 
 **Visual Studio**
+
 * Install Visual Studio, if necessary
      * VS 2105, at least, doesn't install C++ by default, so do a custom install.
 * Currently the Hector repository includes a VS project file, but not the symbolic links to the model's `source` and `headers` directories you'll need to create in `project_files\VS2015\hector` (TODO: check this path). Create them using `mklink`.
-* If creating a new project from scratch, make sure to exclude `hector/source/input/examples`; not use precompiled headers; disable certain security warnings (see issue #117); libraries as multi-threaded DLLs; pull symbol data from Microsoft symbol servers (cached); set the working directory and command-line arguments correctly. Note some of these have to be set for each configuration (Debug and Release).
+* If creating a new project from scratch, make sure to (note some of these have to be set for each configuration, Debug and Release):
+     * exclude `hector/source/input/examples`
+     * not use precompiled headers
+     * disable certain security warnings (see issue #117)
+     * libraries as multi-threaded DLLs
+     * pull symbol data from Microsoft symbol servers (cached)
+     * set the working directory and command-line arguments correctly
 * Under project properties, make sure the GSL and Boost directories are included in the header search path.
 * Under project properties, make sure `gsl.lib` and `gslcblas.lib` are listed as additional inputs to the linker, and the linker search directory includes wherever you've put GSL.
 

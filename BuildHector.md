@@ -48,17 +48,17 @@ Installing and building - Windows
 * Select the source directory to the gsl you just checked out.
 * Set the build directory to any where you like (I set mine to [same base path as gsl]/gsl-build).
 * Click "Configure"
-     *Note that at this point it asks about compilers.  What worked best for us was visual studio 2014 not the 64 version.
+     * Note that at this point it asks about compilers.  What worked best for us was visual studio 2014 not the 64 version.
      * It will highlight some configuration properties you may want to change.  Click the GSL_install, do not click on the shared library.
 * Click "Generate"
-* CMake will now generate and save Visual Studio project files in the build directory you specified. You can now go there and double click on ALL_BUILD.vcxproj.  This should open up all of the projects in Visual Studio. Next I:
-Changed the Target from Debug to Release
-Right clicked on the gsl project and selected Build (you could build all and that will create a bunch of test executables if you like)
-
-* After compiling if finished you will find in the build directory a "gsl" directory which contains you header files you will want to include in hector. Under Release you will find the static .lib files that can be linked to
+* CMake will now generate and save Visual Studio project files in the build directory you specified. You can now go there and open up the DEBUG folder and double click on ALL_BUILD.vcxproj.  This should open up all of the projects in Visual Studio. 
+* change the target to Debug and build
+* Do the same thing but building the Release gsl library.  Open the Release folder, double click on ALL_BUILD.vcxproj. Change the target to release in VS and build
+* After compiling if finished you will find in the build directory a "gsl" directory which contains you header files you will want to include in hector. Under Debug and Release you will find the static .lib files that can be linked to
 
 * Download the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or check out the repository using Git.
 * TODO
+* Under Additional Dependencies add: gsl.lib and gslcblas.lib
 
 Installing and building - Linux
 ---------------------------------

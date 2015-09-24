@@ -59,6 +59,7 @@ Installing and building - Windows
 * Download the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or check out the repository using Git.
 * TODO
 * Under Additional Dependencies add: gsl.lib and gslcblas.lib
+* Multi-thread C++ code generation, run time library Multi-thread DLL. Under Debug mode, click on Muti-thread DLL Debug
 
 Installing and building - Linux
 ---------------------------------

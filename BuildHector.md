@@ -5,9 +5,9 @@ under a GPL or similar license. In order to build and run Hector, you
 will need to download and install these libraries on your system. These include:
 
 * *REQUIRED*: Boost. Free peer-reviewed portable C++ source libraries, available at http://www.boost.org/. 
-Hector uses only the parts of Boost that are implemented as header libraries (i.e., all of the code is 
+~~Hector uses only the parts of Boost that are implemented as header libraries (i.e., all of the code is 
 contained in header files that are included and compiled with the Hector source). Therefore, all you need to 
-do to set up Boost is to download and extract it. Hector requires Boost version ≥ 1_52_0.
+do to set up Boost is to download and extract it.~~ Hector now requires the `filesystem` Boost library, so this needs to be built; follow the setup instructions in the Boost documentation. Hector requires Boost version ≥ 1_52_0.
 
 * *REQUIRED*: Gnu Scientific Library. A numerical library for C and C++, available at http://www.gnu.org/software/gsl/. You will need to download and follow the GSL README instructions. If you are running on Windows please see the Windows install guide below. For Linux and Mac, unpack the GSL tar file in the location of your choice. Follow the setup instructions in the GSL README file. Briefly, they comprise three steps:  `./configure`, `make`, and `make install`. You will need to have root (superuser) privilege to perform the last step, unless you choose an install directory somewhere under your own home directory (see the GSL README for instructions on how to do this).  Hector has been tested with, and is currently using, GSL version 1.16.
 
@@ -22,7 +22,7 @@ These directions assume a basic familiarity with Xcode and Mac OS X software ins
 * Download and install Boost and GSL, following instructions above.
 * From Xcode, open the project file in `project_files/Xcode/hector.cxodeproj`.
 * Build the project. See below if you encounter errors.
-* Change the current Scheme settings (Scheme->Edit Scheme) and add a command-line argument (*Arguments* tab, e.g. "input/hector_rcp45.ini").
+* Change the current Scheme settings (Scheme->Edit Scheme) and add a command-line argument (*Arguments* tab, e.g. "input/hector_rcp45.ini"). Also set the working directory to the repository root.
 * Run!
 
 Xcode Build Settings to check/change if you encounter build errors:
@@ -31,7 +31,7 @@ Xcode Build Settings to check/change if you encounter build errors:
 * *Search Paths-Header Search Paths*: "/usr/local/include /usr/local/lib/boost_1_52_0/" [or other header directories]
 * *Search Paths-Library Search Paths*: "/usr/local/lib/" [or other library directories]
 * *LLVM-Language-C++-C++ Standard Library*: libc++ (LLVM C++ standard library with C++11 support)
-* *Linking-Other Linker Flags*: "-lgsl -lgslcblas -lm"
+* *Linking-Other Linker Flags*: "-lgsl -lgslcblas -lm -lboost_filesystem"
 * *User-Defined*: "GCC_MODEL_TUNING" defined as "G5"
 
 Installing and building - Windows

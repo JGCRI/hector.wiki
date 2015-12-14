@@ -32,4 +32,4 @@ Programming topics
 
 Publications
 --------------------
-* Manuscript describing the initial version of Hector is [online](http://www.geosci-model-dev-discuss.net/7/7075/2014/gmdd-7-7075-2014.html).
+* Manuscript describing the initial version of Hector is [online](http://www.geosci-model-dev.net/8/939/2015/gmd-8-939-2015.html).

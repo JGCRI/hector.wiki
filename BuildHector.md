@@ -50,6 +50,15 @@ Installing and building - Windows
 * Go to the build directory, open up the `DEBUG` folder, and double click on `ALL_BUILD.vcxproj`.  This should open up the GSL project in Visual Studio. Change the VS target to Debug, and build. Close VS and repeat this step in the `RELEASE` folder.
 * At this point, there should be a `gsl` directory in the build directory which contains the GSL files you will want to include in hector. Under `Debug` and `Release` you will find the static `.lib` files as well.
 
+**Boost Library**
+* Download boost library (http://www.boost.org/doc/libs/1_60_0/more/getting_started/windows.html)
+* open the VS developer command prompt by typing dev in the start search field.  (Make sure you are running with administrative privileges.)
+* cd into the location of the boost library
+* run bootstrap.bat
+* run b2 --with-filesystem
+* link \boost\stage\lib within the VS directories 
+(to be completed)
+
 **Visual Studio**
 
 * Install Visual Studio, if necessary

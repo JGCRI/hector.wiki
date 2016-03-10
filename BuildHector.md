@@ -72,6 +72,9 @@ Installing and building - Windows
      * set the working directory and command-line arguments correctly
 * Under project properties, make sure the GSL and Boost directories are included in the header search path.
 * Under project properties, make sure `gsl.lib` and `gslcblas.lib` are listed as additional inputs to the linker, and the linker search directory includes wherever you've put GSL.
+* open hector/project_files/VS
+    * double click hector.sln (this will open both the library files and hector files)
+    * make sure to click on hector under Solution to change Hector properties
 
 Installing and building - Linux
 ---------------------------------

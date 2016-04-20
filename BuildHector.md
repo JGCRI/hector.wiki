@@ -33,6 +33,8 @@ Xcode Build Settings to check/change if you encounter build errors:
 * *LLVM-Language-C++-C++ Standard Library*: libc++ (LLVM C++ standard library with C++11 support)
 * *Linking-Other Linker Flags*: "-lgsl -lgslcblas -lm -lboost_filesystem -lboost_system"
 
+**IMPORTANT MAC (El Capitan) NOTE** - Mac OS will preferentially do dynamic linking, which we've seen cause problems. If you get an error like `dyld: Library not loaded: libboost_system.dylib` when you try to run, the system can't find the dynamic library at runtime. The simplest way I've found to deal with this is to go into the boost library folder and delete the `libboost_filesystem.dylib` and `libboost_system.dylib` files, and then re-build. This forces the linker to use the static versions of those libraries.
+
 Installing and building - Windows
 ---------------------------------
 

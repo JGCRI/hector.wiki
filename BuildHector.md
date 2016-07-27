@@ -1,7 +1,7 @@
 Installing and building - all platforms
 ---------------------------------
 Hector relies on several libraries, all of which are freely available
-under a GPL or similar license. In order to build and run Hector, you
+under Boost software license. In order to build and run Hector, you
 will need to download and install these libraries on your system. These include:
 
 * *REQUIRED*: Boost. Free peer-reviewed portable C++ source libraries, available at http://www.boost.org/. 
@@ -9,7 +9,7 @@ will need to download and install these libraries on your system. These include:
 contained in header files that are included and compiled with the Hector source). Therefore, all you need to 
 do to set up Boost is to download and extract it.~~ Hector now requires the `filesystem` and `system` Boost libraries, so this needs to be built; follow the setup instructions in the Boost documentation. Hector requires Boost version ≥ 1_52_0, and has been tested up to 1_60_0. **Recent Mac OS note**: in recent OS versions, Apple has changed to using the clang `libc++` standard library instead of the GNU `libstdc++` (although this is still available as an option). If you run into trouble, make sure that the Boost library is built against these too, e.g.: `./bootstrap.sh --with-libraries=filesystem toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=libc++"`
 
-* *REQUIRED*: Gnu Scientific Library. A numerical library for C and C++, available at http://www.gnu.org/software/gsl/. You will need to download and follow the GSL README instructions. If you are running on Windows please see the Windows install guide below. For Linux and Mac, unpack the GSL tar file in the location of your choice. Follow the setup instructions in the GSL README file. Briefly, they comprise three steps:  `./configure`, `make`, and `make install`. You will need to have root (superuser) privilege to perform the last step, unless you choose an install directory somewhere under your own home directory (see the GSL README for instructions on how to do this).  Hector has been tested with GSL versions 1.16 - 2.1.
+* *NOTE*: As of [Pull request 149](https://github.com/JGCRI/hector/pull/149) the GNU Scientific Library (GSL) is no longer required.  Please see previous versions of this wiki (the appropriate version may be found by checking the wiki submodule in your hector repository) for additional instructions if your version still requires GSL.
 
 All instructions below assume that you've downloaded the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or [cloned](http://git-scm.com/docs/git-clone) the repository.
 
@@ -31,25 +31,12 @@ Xcode Build Settings to check/change if you encounter build errors:
 * *Search Paths-Header Search Paths*: "/usr/local/include" [or other header directories]
 * *Search Paths-Library Search Paths*: "/usr/local/lib/" [or other library directories]
 * *LLVM-Language-C++-C++ Standard Library*: libc++ (LLVM C++ standard library with C++11 support)
-* *Linking-Other Linker Flags*: "-lgsl -lgslcblas -lm -lboost_filesystem -lboost_system"
+* *Linking-Other Linker Flags*: "-lm -lboost_filesystem -lboost_system"
 
 **IMPORTANT MAC (El Capitan) NOTE** - Mac OS will preferentially do dynamic linking, which we've seen cause problems. If you get an error like `dyld: Library not loaded: libboost_system.dylib` when you try to run, the system can't find the dynamic library at runtime. The simplest way I've found to deal with this is to go into the boost library folder and delete the `libboost_filesystem.dylib` and `libboost_system.dylib` files, and then re-build. This forces the linker to use the static versions of those libraries.
 
 Installing and building - Windows
 ---------------------------------
-
-**GNU Scientific Library (GSL)**
-
-* Download CMake http://cmake.org/download/
-* Clone (using Git) this repository: https://github.com/ampl/gsl to your machine. (Note errors may occur later, building with Visual Studio, if there are spaces in the full path to this directory.)
-* Open the CMake GUI and select the source directory - the gsl source code you downloaded.
-* Set the build directory to anywhere you like (I set mine to [same base path as gsl]/gsl-build).
-* Click "Configure"
-     * At this point CMake asks about which compiler to generate for. What worked best for us (Windows 8, VS 2015) was "Visual Studio 2014 (32 bit)".
-     * CMake will also highlight configuration properties you may want to change. Click the GSL_install, do not click on the shared library.
-* Click "Generate". CMake will now generate and save VS project files in the build directory you specified.
-* Go to the build directory, open up the `DEBUG` folder, and double click on `ALL_BUILD.vcxproj`.  This should open up the GSL project in Visual Studio. Change the VS target to Debug, and build. Close VS and repeat this step in the `RELEASE` folder.
-* At this point, there should be a `gsl` directory in the build directory which contains the GSL files you will want to include in hector. Under `Debug` and `Release` you will find the static `.lib` files as well.
 
 **Boost Library**
 * Download boost library (http://www.boost.org/doc/libs/1_60_0/more/getting_started/windows.html)
@@ -72,8 +59,7 @@ Installing and building - Windows
      * libraries as multi-threaded DLLs
      * pull symbol data from Microsoft symbol servers (cached)
      * set the working directory and command-line arguments correctly
-* Under project properties, make sure the GSL and Boost directories are included in the header search path.
-* Under project properties, make sure `gsl.lib` and `gslcblas.lib` are listed as additional inputs to the linker, and the linker search directory includes wherever you've put GSL.
+* Under project properties, make sure the Boost directories are included in the header search path.
 * open hector/project_files/VS
     * double click hector.sln (this will open both the library files and hector files)
     * make sure to click on hector under Solution to change Hector properties
@@ -103,30 +89,15 @@ version number will appear in the name of the tar file you
 downloaded. The `BOOSTVERSION` variable is used in the default value of `BOOSTROOT` to determine the default installation
 directory. If you override the default value of `BOOSTROOT` you can ignore this variable.
 
-**GNU Scientific Library (GSL)**
-
-The default
-install location for GSL is /usr/local, and that is also the default for
-Hector. Therefore, if you use the GSL default installation procedure,
-you will not need to override the Hector defaults. If you choose to
-install GSL somewhere else, use the environment variable below to indicate
-where you installed it.
-
-Environment variables:
-
-* GSLROOT (default: `/usr/local`).
-    Set this variable to the same install directory that you used when you
-    configured GSL.
-
 **Shared Library Search Path**
 
-Some of the libraries used by Hector (such as the GSL) will be
+Some of the libraries used by Hector (such as the Boost filesystem) will be
 compiled into shared libraries that will loaded at run time. It is
 best if these libraries are in directories that are part of your
 system's shared library search path. On many systems `/usr/local` is
 already in that path. If you install the libraries somewhere else,
 you may need to add the installation directories to the list given in
-`/etc/ld.so.conf`. Whether or not you install the GSL libraries in the default location, when you compile and install them 
+`/etc/ld.so.conf`. Whether or not you installed the Boost libraries in the default location, when you compile and install them 
 you may need to refresh the library cache by running
 `ldconfig` (which generally requires root privilege), or by rebooting your system 
 (which does not).

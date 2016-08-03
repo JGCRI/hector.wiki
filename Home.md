@@ -33,3 +33,4 @@ Programming topics
 Publications
 --------------------
 * Manuscript describing the initial version of Hector is [online](http://www.geosci-model-dev.net/8/939/2015/gmd-8-939-2015.html).
+* Manuscript describing the ocean component of Hector is [online] (http://www.biogeosciences.net/13/4329/2016/).

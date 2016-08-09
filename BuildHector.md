@@ -39,7 +39,7 @@ Installing and building - Windows
 ---------------------------------
 
 **Boost Library**
-* Download boost library (http://www.boost.org/doc/libs/1_61_0/more/getting_started/windows.html).  Download into hector/libs and rename folder `boost` or alternatively link the boost download in hector/libs
+* Download boost library (http://www.boost.org/doc/libs/1_61_0/more/getting_started/windows.html).  Download into hector/libs and rename folder `boost-lib` or alternatively link the boost download in hector/libs
 * open the VS developer command prompt by typing `dev` in the start search field.  (Make sure you are running with administrative privileges.)
 * cd into the location of the boost library
 * run `bootstrap.bat`

@@ -39,19 +39,19 @@ Installing and building - Windows
 ---------------------------------
 
 **Boost Library**
-* Download boost library (http://www.boost.org/doc/libs/1_61_0/more/getting_started/windows.html)
+* Download boost library (http://www.boost.org/doc/libs/1_61_0/more/getting_started/windows.html).  Download into hector/libs and rename folder `boost` or alternatively link the boost download in hector/libs
 * open the VS developer command prompt by typing `dev` in the start search field.  (Make sure you are running with administrative privileges.)
 * cd into the location of the boost library
 * run `bootstrap.bat`
 * run `b2 --with-filesystem`
-* link \boost\stage\lib within the VS directories 
-(to be completed)
+* If making a link 'mklink boost-lib` `path of boost'
 
 **Visual Studio**
 
 * Install Visual Studio, if necessary
-     * VS 2105, at least, doesn't install C++ by default, so do a custom install.
-* Currently the Hector repository includes a VS project file, but not the symbolic links to the model's `source` and `headers` directories you'll need to create in `project_files\VS2015\hector` (TODO: check this path). Create them using `mklink`.
+     * VS 2105, at least.
+     * It doesn't install C++ by default, so do a custom install.
+* Currently the Hector repository includes a VS project file, but not the symbolic links to the model's `source` and `headers` directories you'll need to create in `project_files\VS\hector`. Create them using `mklink`.
 * If creating a new project from scratch, make sure to (note some of these have to be set for each configuration, Debug and Release):
      * exclude `hector/source/input/examples`
      * not use precompiled headers

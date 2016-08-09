@@ -39,11 +39,11 @@ Installing and building - Windows
 ---------------------------------
 
 **Boost Library**
-* Download boost library (http://www.boost.org/doc/libs/1_60_0/more/getting_started/windows.html)
-* open the VS developer command prompt by typing dev in the start search field.  (Make sure you are running with administrative privileges.)
+* Download boost library (http://www.boost.org/doc/libs/1_61_0/more/getting_started/windows.html)
+* open the VS developer command prompt by typing `dev` in the start search field.  (Make sure you are running with administrative privileges.)
 * cd into the location of the boost library
-* run bootstrap.bat
-* run b2 --with-filesystem
+* run `bootstrap.bat`
+* run `b2 --with-filesystem`
 * link \boost\stage\lib within the VS directories 
 (to be completed)
 

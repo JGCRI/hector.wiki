@@ -44,7 +44,7 @@ Installing and building - Windows
 * cd into the location of the boost library
 * run `bootstrap.bat`
 * run `b2 --with-filesystem`
-* If making a link 'mklink boost-lib` `path of boost'
+* If making a link 'mklink boost-lib path of boost library'
 
 **Visual Studio**
 
@@ -59,10 +59,14 @@ Installing and building - Windows
      * libraries as multi-threaded DLLs
      * pull symbol data from Microsoft symbol servers (cached)
      * set the working directory and command-line arguments correctly
-* Under project properties, make sure the Boost directories are included in the header search path.
 * open hector/project_files/VS
     * double click hector.sln (this will open both the library files and hector files)
     * make sure to click on hector under Solution to change Hector properties
+* Under project properties for hector
+     * make sure the Boost directories are included in the header search path
+     * Debugging - Command Arguments `input/hector_rcp26.ini`
+     * Debugging - Working Directory `../../`  This moves the working directory up 2 levels
+* If error messages about hector-libs, right click on hector under solution and "set as startup project"
 
 Installing and building - Linux
 ---------------------------------

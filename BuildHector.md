@@ -63,10 +63,13 @@ Installing and building - Windows
     * double click hector.sln (this will open both the library files and hector files)
     * make sure to click on hector under Solution to change Hector properties
 * Under project properties for hector
-     * make sure the Boost directories are included in the header search path
-     * Debugging - Command Arguments `input/hector_rcp26.ini`
-     * Debugging - Working Directory `../../`  This moves the working directory up 2 levels
+     * make sure the Boost directories are included in the header search path.  Under VCC Directories:
+          * Include Directories: `..\..\libs\boost-lib`
+          * Library Directories: `..\..\libs\boost-lib\stage\lib`
+     * All Configurations- Command Arguments `input/hector_rcp26.ini`
+     * All Configurations - Working Directory `../../`  This moves the working directory up 2 levels
 * If error messages about hector-libs, right click on hector under solution and "set as startup project"
+* If error messages about log files, 
 
 Installing and building - Linux
 ---------------------------------

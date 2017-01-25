@@ -92,7 +92,7 @@ This is going to change in version 2.0 (https://github.com/JGCRI/hector/issues/1
 | ocean	|Revelle_HL	|(unitless)		|Revelle factor - high latitude
 | ocean	|Revelle_LL	|(unitless)		|Revelle factor - low latitude
 | ocean	|heatflux	|W/m2		|ocean heat flux
-| ocean	|kappa	|W/m2/K                 |		
+| ocean	|kappa	|W/m2/K                 |ocean heat uptake efficiency	
 | simpleNbox	|atm_land_flux	|Pg C/yr		|flux of carbon between the atmosphere and the ocean
 | simpleNbox	|anthroEmissions	|Pg C/yr		|total fossil fuel emissions
 | simpleNbox	|lucEmissions	|Pg C/yr		|total land use change emissions

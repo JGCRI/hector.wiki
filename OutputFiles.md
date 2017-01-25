@@ -3,14 +3,16 @@
 For the year variable the outputstream code writes the end date of the current timestep; e.g., when we're running 1 January 1745 - 31 December 1745, what gets written is "1746".
 
 This is going to change in version 2.0 (https://github.com/JGCRI/hector/issues/177)
+
+
 | Component     | Variable      | Units | Definition
 | :-----------: |:-------------:| -----:|:----------:|
-| OH	|TAU_OH	|Years		|OH lifetime
-| CH4	|CH4	|ppbv CH4		|CH4 concentration
-| ozone	|O3	|DU O3		|tropospheric ozone concentration
-| bc	|BC_emissions	|Tg		|BC emissions
-| oc	|OC_emissions	|Tg		|OC emissions
-| N2O	|N2O	|ppbv N2O		|N2O concentration
+| OH	        |TAU_OH	        |Years	|OH lifetime |
+| CH4	        |CH4	        |ppbv CH4		|CH4 concentration
+| ozone	        |O3	        |DU O3		|tropospheric ozone concentration
+| bc	        |BC_emissions	|Tg		|BC emissions
+| oc	        |OC_emissions	|Tg		|OC emissions
+| N2O	        |N2O	        |ppbv N2O		|N2O concentration
 | CF4_halocarbon	|hc_emission	|Gg		|CF4 emssions
 | CF4_halocarbon	|hc_concentration	|pptv		|CF4 concentration
 | C2F6_halocarbon	|hc_emission	|Gg		|C2F6 emissions
@@ -19,40 +21,40 @@ This is going to change in version 2.0 (https://github.com/JGCRI/hector/issues/1
 | HFC23_halocarbon	|hc_concentration	|pptv		|HFC23 concentration
 | HFC32_halocarbon	|hc_emission	|Gg		|HFC32 emissions
 | HFC32_halocarbon	|hc_concentration	|pptv		|HFC32 concentration
-| HFC4310_halocarbon	|hc_emission	Gg		|HFC4310 emissions
+| HFC4310_halocarbon	|hc_emission	|Gg		|HFC4310 emissions
 | HFC4310_halocarbon	|hc_concentration	|pptv		|HFC4310 concentration
-| HFC125_halocarbon	|hc_emission	Gg		|HFC125 emissions
+| HFC125_halocarbon	|hc_emission	|Gg		|HFC125 emissions
 | HFC125_halocarbon	|hc_concentration	|pptv		|HFC125 concentration
-| HFC134a_halocarbon	|hc_emission	Gg		|HFC134a emissions
+| HFC134a_halocarbon	|hc_emission	|Gg		|HFC134a emissions
 | HFC134a_halocarbon	|hc_concentration	|pptv		|HFC134a concentration
-| HFC143a_halocarbon	|hc_emission	Gg		|HFC143a emissions
+| HFC143a_halocarbon	|hc_emission	|Gg		|HFC143a emissions
 | HFC143a_halocarbon	|hc_concentration	|pptv		|HFC143a concentration
-| HFC227ea_halocarbon	|hc_emission	Gg		|HFC227ea emissions
+| HFC227ea_halocarbon	|hc_emission	|Gg		|HFC227ea emissions
 | HFC227ea_halocarbon	|hc_concentration	|pptv		|HFC227ea concentration
-| HFC245fa_halocarbon	|hc_emission	Gg		|HFC245fa emissions
-| HFC245fa_halocarbon	|hc_concentration	pptv		|HFC245fa concentration
-| SF6_halocarbon	|hc_emission	Gg		|SF6 emissions
-| SF6_halocarbon	|hc_concentration	pptv		|SF6 concentration
-| CFC11_halocarbon	|hc_emission	Gg		|CFC11 emissions
-| CFC11_halocarbon	|hc_concentration	pptv		|CFC11 concentration
-| CFC12_halocarbon	|hc_emission	Gg		|CFC12 emissions
-| CFC12_halocarbon	|hc_concentration	pptv		|CFC12 concentration
-| CFC113_halocarbon	|hc_emission	Gg		|CFC113 emissions
-| CFC113_halocarbon	|hc_concentration	pptv		|CFC113 concentration
-| CFC114_halocarbon	|hc_emission	Gg		|CFC114 emissions
-| CFC114_halocarbon	|hc_concentration	pptv		|CFC114 concentration
-| CFC115_halocarbon	|hc_emission	Gg		|CFC115 emissions
-| CFC115_halocarbon	|hc_concentration	pptv		|CFC115 concentration
-| CCl4_halocarbon	|hc_emission	Gg		|CCl4 emissions
-| CCl4_halocarbon	|hc_concentration	pptv		|CCl4 concentration
-| CH3CCl3_halocarbon	|hc_emission	Gg		|CH3CCl3 emissions
-| CH3CCl3_halocarbon	|hc_concentration	pptv		|CH3CCl3 concentration
-| HCF22_halocarbon	|hc_emission	Gg		|HFC22 emissions
-| HCF22_halocarbon	|hc_concentration	pptv		|HFC22 concentration
-| HCF141b_halocarbon	|hc_emission	Gg		|HFC141b emissions
-| HCF141b_halocarbon	|hc_concentration	pptv		|HFC141b concentration
-| HCF142b_halocarbon	|hc_emission	Gg		|HFC142b emissions
-| HCF142b_halocarbon	|hc_concentration	pptv		|HFC142b concentration
+| HFC245fa_halocarbon	|hc_emission	|Gg		|HFC245fa emissions
+| HFC245fa_halocarbon	|hc_concentration	|pptv		|HFC245fa concentration
+| SF6_halocarbon	|hc_emission	|Gg		|SF6 emissions
+| SF6_halocarbon	|hc_concentration	|pptv		|SF6 concentration
+| CFC11_halocarbon	|hc_emission	|Gg		|CFC11 emissions
+| CFC11_halocarbon	|hc_concentration	|pptv		|CFC11 concentration
+| CFC12_halocarbon	|hc_emission	|Gg		|CFC12 emissions
+| CFC12_halocarbon	|hc_concentration	|pptv		|CFC12 concentration
+| CFC113_halocarbon	|hc_emission	|Gg		|CFC113 emissions
+| CFC113_halocarbon	|hc_concentration	|pptv		|CFC113 concentration
+| CFC114_halocarbon	|hc_emission	|Gg		|CFC114 emissions
+| CFC114_halocarbon	|hc_concentration	|pptv		|CFC114 concentration
+| CFC115_halocarbon	|hc_emission	|Gg		|CFC115 emissions
+| CFC115_halocarbon	|hc_concentration	|pptv		|CFC115 concentration
+| CCl4_halocarbon	|hc_emission	|Gg		|CCl4 emissions
+| CCl4_halocarbon	|hc_concentration	|pptv		|CCl4 concentration
+| CH3CCl3_halocarbon	|hc_emission	|Gg		|CH3CCl3 emissions
+| CH3CCl3_halocarbon	|hc_concentration	|pptv		|CH3CCl3 concentration
+| HCF22_halocarbon	|hc_emission	|Gg		|HFC22 emissions
+| HCF22_halocarbon	|hc_concentration	|pptv		|HFC22 concentration
+| HCF141b_halocarbon	|hc_emission	|Gg		|HFC141b emissions
+| HCF141b_halocarbon	|hc_concentration	|pptv		|HFC141b concentration
+| HCF142b_halocarbon	|hc_emission	|Gg		|HFC142b emissions
+| HCF142b_halocarbon	|hc_concentration	|pptv		|HFC142b concentration
 | halon1211_halocarbon	|hc_emission	|Gg		|halon1211 emissions
 | halon1211_halocarbon	|hc_concentration	|pptv		|halon1211 concentration
 | halon1301_halocarbon	|hc_emission	|Gg		|halon1301 emissions

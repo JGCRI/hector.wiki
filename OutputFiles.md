@@ -6,7 +6,7 @@ This is going to change in version 2.0 (https://github.com/JGCRI/hector/issues/1
 
 
 | Component     | Variable      | Units | Definition
-| :-----------: |:-------------:| -----:|:----------:|
+| :----------- |:-------------| -----|:----------|
 | OH	        |TAU_OH	        |Years	|OH lifetime |
 | CH4	        |CH4	        |ppbv CH4		|CH4 concentration
 | ozone	        |O3	        |DU O3		|tropospheric ozone concentration

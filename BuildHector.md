@@ -54,6 +54,10 @@ Installing and building - Windows
      * VS 2105, at least.
      * It doesn't install C++ by default, so do a custom install.
 * Currently the Hector repository includes a VS project file, but not the symbolic links to the model's `source` and `headers` directories you'll need to create in `project_files\VS\hector`. Create them using `mklink`.
+     *change into the project_files\VS\hector directory
+     *mklink source path/to/hector/source
+     *mklink headers path/to/hector/headers
+
 * If creating a new project from scratch, make sure to (note some of these have to be set for each configuration, Debug and Release):
      * exclude `hector/source/input/examples`
      * not use precompiled headers

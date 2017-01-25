@@ -3,101 +3,6 @@
 For the year variable the outputstream code writes the end date of the current timestep; e.g., when we're running 1 January 1745 - 31 December 1745, what gets written is "1746".
 
 This is going to change in version 2.0 (https://github.com/JGCRI/hector/issues/177)
-
-* anthroEmissions
-* atm_land_flux
-* atm_ocean_flux
-* atm_ocean_flux_HL
-* atm_ocean_flux_LL
-* atmos_c
-* atmos_c_residual
-* BC_emissions
-* Ca
-* carbon_DO
-* carbon_HL
-* carbon_IO
-* carbon_LL
-* CH4
-* CO3_HL
-* CO3_LL
-* detritus_c
-* DIC_HL
-* DIC_LL
-* earth_c
-* FBC
-* FC2F6
-* FCCl4
-* FCF4
-* FCFC11
-* FCFC113
-* FCFC114
-* FCFC115
-* FCFC12
-* FCH3Br
-* FCH3CCl3
-* FCH3Cl
-* FCH4
-* FCO2
-* FH2O
-* Fhalocarbons
-* Fhalon1211
-* Fhalon1301
-* Fhalon2402
-* FHCF141b
-* FHCF142b
-* FHCF22
-* FHFC125
-* FHFC134a
-* FHFC143a
-* FHFC227ea
-* FHFC23
-* FHFC245fa
-* FHFC32
-* FHFC4310
-* FN2O
-* FO3
-* FOC
-* FSF6
-* FSO2d
-* FSO2i
-* Ftalbedo
-* Ftot
-* Fvol
-* hc_concentration
-* hc_emission
-* heatflux
-* HL_DO_Cflux
-* kappa
-* lucEmissions
-* N2O
-* npp
-* O3
-* OC_emissions
-* ocean_c
-* ocean_timesteps
-* OmegaAr_HL
-* OmegaAr_LL
-* OmegaCa_HL
-* OmegaCa_LL
-* PCO2_HL
-* PCO2_LL
-* pH_HL
-* pH_LL
-* Revelle_HL
-* Revelle_LL
-* rh
-* sl_rc
-* sl_rc_no_ice
-* slr
-* slr_no_ice
-* soil_c
-* TAU_OH
-* Temp_HL
-* Temp_LL
-* Tgav
-* Tgaveq
-* veg_c
-
 | Component     | Variable      | Units | Definition
 | :-----------: |:-------------:| -----:|:----------:|
 | OH	|TAU_OH	|Years		|OH lifetime
@@ -124,82 +29,82 @@ This is going to change in version 2.0 (https://github.com/JGCRI/hector/issues/1
 | HFC143a_halocarbon	|hc_concentration	|pptv		|HFC143a concentration
 | HFC227ea_halocarbon	|hc_emission	Gg		|HFC227ea emissions
 | HFC227ea_halocarbon	|hc_concentration	|pptv		|HFC227ea concentration
-| HFC245fa_halocarbon	|hc_emission	Gg		HFC245fa emissions
-| HFC245fa_halocarbon	|hc_concentration	pptv		HFC245fa concentration
-| SF6_halocarbon	|hc_emission	Gg		SF6 emissions
-| SF6_halocarbon	|hc_concentration	pptv		SF6 concentration
-| CFC11_halocarbon	|hc_emission	Gg		CFC11 emissions
-| CFC11_halocarbon	|hc_concentration	pptv		CFC11 concentration
-| CFC12_halocarbon	|hc_emission	Gg		CFC12 emissions
-| CFC12_halocarbon	|hc_concentration	pptv		CFC12 concentration
-| CFC113_halocarbon	|hc_emission	Gg		CFC113 emissions
-| CFC113_halocarbon	|hc_concentration	pptv		CFC113 concentration
-| CFC114_halocarbon	|hc_emission	Gg		CFC114 emissions
-| CFC114_halocarbon	|hc_concentration	pptv		CFC114 concentration
-| CFC115_halocarbon	|hc_emission	Gg		CFC115 emissions
-| CFC115_halocarbon	|hc_concentration	pptv		CFC115 concentration
-| CCl4_halocarbon	|hc_emission	Gg		CCl4 emissions
-| CCl4_halocarbon	|hc_concentration	pptv		CCl4 concentration
-| CH3CCl3_halocarbon	|hc_emission	Gg		CH3CCl3 emissions
-| CH3CCl3_halocarbon	|hc_concentration	pptv		CH3CCl3 concentration
-| HCF22_halocarbon	|hc_emission	Gg		HFC22 emissions
-| HCF22_halocarbon	|hc_concentration	pptv		HFC22 concentration
-| HCF141b_halocarbon	|hc_emission	Gg		HFC141b emissions
-| HCF141b_halocarbon	|hc_concentration	pptv		HFC141b concentration
-| HCF142b_halocarbon	|hc_emission	Gg		HFC142b emissions
-| HCF142b_halocarbon	|hc_concentration	pptv		HFC142b concentration
-| halon1211_halocarbon	|hc_emission	Gg		halon1211 emissions
-| halon1211_halocarbon	|hc_concentration	pptv		halon1211 concentration
-| halon1301_halocarbon	|hc_emission	Gg		halon1301 emissions
-| halon1301_halocarbon	|hc_concentration	pptv		halon1301 concentration
-| halon2402_halocarbon	|hc_emission	Gg		halon2402 emissions
-| halon2402_halocarbon	|hc_concentration	pptv		halono2402 concentration
-| CH3Br_halocarbon	|hc_emission	Gg		CH3Br emissions
-| CH3Br_halocarbon	|hc_concentration	pptv		CH3Br concentration
-| CH3Cl_halocarbon	|hc_emission	Gg		CH3Cl emissions
-| CH3Cl_halocarbon	|hc_concentration	pptv		CH3Cl concentration
-| ocean	|atm_ocean_flux_HL	Pg C/yr		flux of carbon between the atmosphere and high latitude surface box
-| ocean	|atm_ocean_flux_LL	Pg C/yr		flux of carbon between the atmosphere and low latitude surface box
-| ocean	|carbon_DO	Pg C		carbon pool - deep ocean
-| ocean	|carbon_HL	Pg C		carbon pool - high latitude surface ocean
-| ocean	|carbon_IO	Pg C		carbon pool - intermediate ocean
-| ocean	|carbon_LL	Pg C		carbon pool - low latitude surface ocean
-| ocean	|DIC_HL	umol/kg		dissolved inorganic carbon - high latitude
-| ocean	|DIC_LL	umol/kg		dissolved inorganic carbon - low latitude
-| ocean	|HL_DO_Cflux	Pg C/yr		flux of carbon from the high latitude to the deep ocean
-| ocean	|atm_ocean_flux	Pg C/yr		total atmosphere ocean flux
-| ocean	|OmegaAr_HL	(unitless)		aragnoite saturation - high latitude
-| ocean	|OmegaAr_LL	(unitless)		aragnoite saturation - low latitude
-| ocean	|OmegaCa_HL	(unitless)		calcite saturation - high latitude
-| ocean	|OmegaCa_LL	(unitless)		calcite saturation - low latitude
-| ocean	|PCO2_HL	uatm		partial pressure CO2 - high latitude
-| ocean	|PCO2_LL	uatm		partial pressure CO2 - low latitude
-| ocean	|pH_HL	pH		pH - high latitude
-| ocean	|pH_LL	pH		pH - low latitude
-| ocean	|Temp_HL	degC		ocean surface temperature - high latitude
-| ocean	|Temp_LL	degC		ocean surface temperature - low latitude
-| ocean	|ocean_c	Pg C		total ocean carbon pool
-| ocean	|CO3_HL	umol/kg		carbonate ion - high latitude
-| ocean	|CO3_LL	umol/kg		carbonate ion - low latitude
-| ocean	|ocean_timesteps	(unitless)		time step the ocean operates on
-| ocean	|Revelle_HL	(unitless)		Revelle factor - high latitude
-| ocean	|Revelle_LL	(unitless)		Revelle factor - low latitude
-| ocean	|heatflux	W/m2		ocean heat flux
-| ocean	|kappa	W/m2/K		
-| simpleNbox	|atm_land_flux	Pg C/yr		flux of carbon between the atmosphere and the ocean
-| simpleNbox	|anthroEmissions	Pg C/yr		total fossil fuel emissions
-| simpleNbox	|lucEmissions	Pg C/yr		total land use change emissions
-| simpleNbox	|npp	Pg C/yr		net primary production (land)
-| simpleNbox	|rh	Pg C/yr		heterotrophic respiration (land)
-| simpleNbox	|Ca	ppmv CO2		atmospheric CO2 concentration
-| simpleNbox	|atmos_c	Pg C		total atmospheric carbon pool
-| simpleNbox	|atmos_c_residual	Pg C		the difference between calculated CO2 and and prescribed CO2 when running with prescribed CO2 concentrations
-| simpleNbox	|veg_c	Pg C		total vegetation carbon pool
-| simpleNbox	|detritus_c	Pg C		total detritus carbon pool
-| simpleNbox	|soil_c	Pg C		total soil carbon pool
-| simpleNbox	|earth_c	Pg C		total carbon pool - used a mass balance check 
-| forcing	|FCO2	W/m2		radiative forcing from CO2
-| forcing	|Ftot	W/m2		total global radiative forcing
-| temperature	|Tgav	degC		global atmospheric temperature anomaly
-| temperature	|Tgaveq	degC		temperature change without accounting for ocean heat uptake
+| HFC245fa_halocarbon	|hc_emission	Gg		|HFC245fa emissions
+| HFC245fa_halocarbon	|hc_concentration	pptv		|HFC245fa concentration
+| SF6_halocarbon	|hc_emission	Gg		|SF6 emissions
+| SF6_halocarbon	|hc_concentration	pptv		|SF6 concentration
+| CFC11_halocarbon	|hc_emission	Gg		|CFC11 emissions
+| CFC11_halocarbon	|hc_concentration	pptv		|CFC11 concentration
+| CFC12_halocarbon	|hc_emission	Gg		|CFC12 emissions
+| CFC12_halocarbon	|hc_concentration	pptv		|CFC12 concentration
+| CFC113_halocarbon	|hc_emission	Gg		|CFC113 emissions
+| CFC113_halocarbon	|hc_concentration	pptv		|CFC113 concentration
+| CFC114_halocarbon	|hc_emission	Gg		|CFC114 emissions
+| CFC114_halocarbon	|hc_concentration	pptv		|CFC114 concentration
+| CFC115_halocarbon	|hc_emission	Gg		|CFC115 emissions
+| CFC115_halocarbon	|hc_concentration	pptv		|CFC115 concentration
+| CCl4_halocarbon	|hc_emission	Gg		|CCl4 emissions
+| CCl4_halocarbon	|hc_concentration	pptv		|CCl4 concentration
+| CH3CCl3_halocarbon	|hc_emission	Gg		|CH3CCl3 emissions
+| CH3CCl3_halocarbon	|hc_concentration	pptv		|CH3CCl3 concentration
+| HCF22_halocarbon	|hc_emission	Gg		|HFC22 emissions
+| HCF22_halocarbon	|hc_concentration	pptv		|HFC22 concentration
+| HCF141b_halocarbon	|hc_emission	Gg		|HFC141b emissions
+| HCF141b_halocarbon	|hc_concentration	pptv		|HFC141b concentration
+| HCF142b_halocarbon	|hc_emission	Gg		|HFC142b emissions
+| HCF142b_halocarbon	|hc_concentration	pptv		|HFC142b concentration
+| halon1211_halocarbon	|hc_emission	|Gg		|halon1211 emissions
+| halon1211_halocarbon	|hc_concentration	|pptv		|halon1211 concentration
+| halon1301_halocarbon	|hc_emission	|Gg		|halon1301 emissions
+| halon1301_halocarbon	|hc_concentration	|pptv		|halon1301 concentration
+| halon2402_halocarbon	|hc_emission	|Gg		|halon2402 emissions
+| halon2402_halocarbon	|hc_concentration	|pptv		|halono2402 concentration
+| CH3Br_halocarbon	|hc_emission	|Gg		|CH3Br emissions
+| CH3Br_halocarbon	|hc_concentration	|pptv		|CH3Br concentration
+| CH3Cl_halocarbon	|hc_emission	|Gg		|CH3Cl emissions
+| CH3Cl_halocarbon	|hc_concentration	|pptv		|CH3Cl concentration
+| ocean	|atm_ocean_flux_HL	|Pg C/yr		|flux of carbon between the atmosphere and high latitude surface box
+| ocean	|atm_ocean_flux_LL	|Pg C/yr		|flux of carbon between the atmosphere and low latitude surface box
+| ocean	|carbon_DO	|Pg C		|carbon pool - deep ocean
+| ocean	|carbon_HL	|Pg C		|carbon pool - high latitude surface ocean
+| ocean	|carbon_IO	|Pg C		|carbon pool - intermediate ocean
+| ocean	|carbon_LL	|Pg C		|carbon pool - low latitude surface ocean
+| ocean	|DIC_HL	|umol/kg		|dissolved inorganic carbon - high latitude
+| ocean	|DIC_LL	|umol/kg		|dissolved inorganic carbon - low latitude
+| ocean	|HL_DO_Cflux	|Pg C/yr		|flux of carbon from the high latitude to the deep ocean
+| ocean	|atm_ocean_flux	|Pg C/yr		|total atmosphere ocean flux
+| ocean	|OmegaAr_HL	|(unitless)		|aragnoite saturation - high latitude
+| ocean	|OmegaAr_LL	|(unitless)		|aragnoite saturation - low latitude
+| ocean	|OmegaCa_HL	|(unitless)		|calcite saturation - high latitude
+| ocean	|OmegaCa_LL	|(unitless)		|calcite saturation - low latitude
+| ocean	|PCO2_HL	|uatm		|partial pressure CO2 - high latitude
+| ocean	|PCO2_LL	|uatm		|partial pressure CO2 - low latitude
+| ocean	|pH_HL	|pH		|pH - high latitude
+| ocean	|pH_LL	|pH		|pH - low latitude
+| ocean	|Temp_HL	|degC		|ocean surface temperature - high latitude
+| ocean	|Temp_LL	|degC		|ocean surface temperature - low latitude
+| ocean	|ocean_c	|Pg C		|total ocean carbon pool
+| ocean	|CO3_HL	|umol/kg		|carbonate ion - high latitude
+| ocean	|CO3_LL	|umol/kg		|carbonate ion - low latitude
+| ocean	|ocean_timesteps	|(unitless)		|time step the ocean operates on
+| ocean	|Revelle_HL	|(unitless)		|Revelle factor - high latitude
+| ocean	|Revelle_LL	|(unitless)		|Revelle factor - low latitude
+| ocean	|heatflux	|W/m2		|ocean heat flux
+| ocean	|kappa	|W/m2/K                 |		
+| simpleNbox	|atm_land_flux	|Pg C/yr		|flux of carbon between the atmosphere and the ocean
+| simpleNbox	|anthroEmissions	|Pg C/yr		|total fossil fuel emissions
+| simpleNbox	|lucEmissions	|Pg C/yr		|total land use change emissions
+| simpleNbox	|npp	|Pg C/yr		|net primary production (land)
+| simpleNbox	|rh	|Pg C/yr		|heterotrophic respiration (land)
+| simpleNbox	|Ca	|ppmv CO2		|atmospheric CO2 concentration
+| simpleNbox	|atmos_c	|Pg C		|total atmospheric carbon pool
+| simpleNbox	|atmos_c_residual	|Pg C		|the difference between calculated CO2 and and prescribed CO2 when running with prescribed CO2 concentrations
+| simpleNbox	|veg_c	|Pg C		|total vegetation carbon pool
+| simpleNbox	|detritus_c	|Pg C		|total detritus carbon pool
+| simpleNbox	|soil_c	|Pg C		|total soil carbon pool
+| simpleNbox	|earth_c	|Pg C		|total carbon pool - used a mass balance check 
+| forcing	|FCO2	|W/m2		|radiative forcing from CO2
+| forcing	|Ftot	|W/m2		|total global radiative forcing
+| temperature	|Tgav	|degC		|global atmospheric temperature anomaly
+| temperature	|Tgaveq	|degC		|temperature change without accounting for ocean heat uptake
 

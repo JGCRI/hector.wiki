@@ -1,5 +1,9 @@
 # Output stream categories:
 
+For the year variable the outputstream code writes the end date of the current timestep; e.g., when we're running 1 January 1745 - 31 December 1745, what gets written is "1746".
+
+This is going to change in version 2.0 (https://github.com/JGCRI/hector/issues/177)
+
 * anthroEmissions
 * atm_land_flux
 * atm_ocean_flux

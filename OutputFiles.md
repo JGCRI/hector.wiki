@@ -13,7 +13,7 @@ This is going to change in version 2.0 (https://github.com/JGCRI/hector/issues/1
 | bc	        |BC_emissions	|Tg		|BC emissions
 | oc	        |OC_emissions	|Tg		|OC emissions
 | N2O	        |N2O	        |ppbv N2O		|N2O concentration
-| CF4_halocarbon	|hc_emission	|Gg		|CF4 emssions
+| CF4_halocarbon	|hc_emission	|Gg		|CF4 emissions
 | CF4_halocarbon	|hc_concentration	|pptv		|CF4 concentration
 | C2F6_halocarbon	|hc_emission	|Gg		|C2F6 emissions
 | C2F6_halocarbon	|hc_concentration	|pptv		|C2F6 concentration

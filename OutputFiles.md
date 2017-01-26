@@ -1,6 +1,6 @@
 # Output stream categories:
 
-**An important note about time**: The outputstream code currently writes the _end date_ of the current timestep in the outputstream.csv file; e.g., when we're running 1 January 1745 - 31 December 1745, what gets written is "1746".
+**An important note about time**: The outputstream code currently writes the _end date_ of the current timestep in the outputstream.csv file; e.g., when we're running 1 January 1745 - 31 December 1745, what gets written is "1746". This is not intuitive (most people think of "1746" denoting January 1-December 31) but numerically correct: the date is 1746.0, i.e. midnight on December 31 1745.
 
 This is going to change in version 2.0 (https://github.com/JGCRI/hector/issues/177)
 

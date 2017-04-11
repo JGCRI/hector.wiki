@@ -75,6 +75,7 @@ Installing and building - Windows
      * All Configurations- Command Arguments `input/hector_rcp26.ini`
      * All Configurations - Working Directory `../../`  This moves the working directory up 2 levels
 * If error messages about hector-libs, right click on hector under solution and "set as startup project"
+* If error messages about hector-lib.lib when building, change Solutions Platform to Win32
 * If you get an `unable to open log file` error message about log files, see [this issue](https://github.com/JGCRI/hector/issues/157#issuecomment-276420222); basically you need to create a `logs/` directory manually. Fixing the underlying problem is on our radar.
 
 Installing and building - Linux

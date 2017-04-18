@@ -52,7 +52,7 @@ Installing and building - Windows
 
 * Install Visual Studio, if necessary
      * VS 2105, at least.
-     * It doesn't install C++ by default, so do a custom install.
+     * It doesn't install C++ by default, so do a custom install. when you open the sln in Hector VS/project_files visual studio may prompt you that C++ is not available and allow you to download it then. 
 * Currently the Hector repository includes a VS project file, but not the symbolic links to the model's `source` and `headers` directories you'll need to create in `project_files\VS\hector`. Create them using `mklink`.
      *change into the project_files\VS\hector directory
      *mklink source path/to/hector/source

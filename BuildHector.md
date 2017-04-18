@@ -41,7 +41,7 @@ Installing and building - Windows
 ---------------------------------
 
 **Boost Library**
-* Download boost library (http://www.boost.org/doc/libs/1_61_0/more/getting_started/windows.html).  Download into hector/libs and rename folder `boost-lib` or alternatively link the boost download in hector/libs
+* Download boost library (http://www.boost.org/doc/libs/1_61_0/more/getting_started/windows.html). Download into hector/libs and rename folder `boost-lib` or alternatively link the boost download in hector/libs
 * open the VS developer command prompt by typing `dev` in the start search field.  (Make sure you are running with administrative privileges.)
 * cd into the location of the boost library
 * run `bootstrap.bat`
@@ -72,7 +72,7 @@ Installing and building - Windows
      * make sure the Boost directories are included in the header search path.  Under VCC Directories:
           * Include Directories: `..\..\libs\boost-lib`
           * Library Directories: `..\..\libs\boost-lib\stage\lib`
-     * All Configurations- Command Arguments `input/hector_rcp26.ini`
+     * Upper left hand corner, change Active Debug to All Configurations- Command Arguments `input/hector_rcp26.ini`
      * All Configurations - Working Directory `..\..\`  This moves the working directory up 2 levels
 * If error messages about hector-libs, right click on hector under solution and "set as startup project"
 * If error messages about hector-lib.lib when building, change Solutions Platform to Win32

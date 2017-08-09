@@ -78,6 +78,8 @@ Installing and building - Windows
 * If error messages about hector-lib.lib when building, change Solutions Platform to Win32
 * If you get an `unable to open log file` error message about log files, see [this issue](https://github.com/JGCRI/hector/issues/157#issuecomment-276420222); basically you need to create a `logs/` directory manually. Fixing the underlying problem is on our radar.
 
+Depending on your version of VS you may be prompted to update and to retarget the project files, update and then click on Project -> Retarget solution. 
+
 Installing and building - Linux
 ---------------------------------
 
@@ -145,6 +147,8 @@ generally should be either unset (for normal operation) or set to -pg
 sure to unset `CXXPROF`, clean the build directories with `make clean`, 
 and rebuild when you are ready to go back to
 production runs.
+
+
 
 Installing and building - iOS/Android
 ---------------------------------

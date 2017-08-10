@@ -77,8 +77,8 @@ Installing and building - Windows
 * If error messages about hector-libs, right click on hector under solution and "set as startup project"
 * If error messages about hector-lib.lib when building, change Solutions Platform to Win32
 * If you get an `unable to open log file` error message about log files, see [this issue](https://github.com/JGCRI/hector/issues/157#issuecomment-276420222); basically you need to create a `logs/` directory manually. Fixing the underlying problem is on our radar.
-
-Depending on your version of VS you may be prompted to update and to retarget the project files, update and then click on Project -> Retarget solution. 
+* Depending on your version of VS you may be prompted to update and to retarget the project files, update and then click on Project -> Retarget solution. 
+* If error messages about cannot find corecrt.h or math.h when building, run Visual Studio Installer, select update then modify. Go to the "Individual Components", scroll to "Compilers, build tools and runtimes", check "Windows Universal CRT SDK" and then install. 
 
 Installing and building - Linux
 ---------------------------------

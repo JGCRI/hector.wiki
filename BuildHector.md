@@ -7,7 +7,7 @@ will need to download and install these libraries on your system. These include:
 * *REQUIRED*: Boost. Free peer-reviewed portable C++ source libraries, available at http://www.boost.org/. 
 ~~Hector uses only the parts of Boost that are implemented as header libraries (i.e., all of the code is 
 contained in header files that are included and compiled with the Hector source). Therefore, all you need to 
-do to set up Boost is to download and extract it.~~ Hector now requires the `filesystem` and `system` Boost libraries, so this needs to be built; follow the setup instructions in the Boost documentation. Hector requires Boost version ≥ 1_52_0, and has been tested up to 1_60_0. 
+do to set up Boost is to download and extract it.~~ Hector now requires the `filesystem` and `system` Boost libraries, so this needs to be built; follow the setup instructions in the Boost documentation. Hector requires Boost version ≥ 1_52_0, and has been tested up to 1_66_0. 
 
 * **Recent Mac OS note**: in recent OS versions, Apple has changed to using the clang `libc++` standard library instead of the GNU `libstdc++` (although this is still available as an option). If you run into trouble, make sure that the Boost library is built against these too, e.g.: `./bootstrap.sh --with-libraries=filesystem toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=libc++"` Also, by default Boost will build both dynamic (`*.dylib`) and static (`*.a`) versions of its libraries. Xcode will try to link against the former, but it's actually the latter we want; move the dynamic versions out of Boost's `stage/lib` directory.
 

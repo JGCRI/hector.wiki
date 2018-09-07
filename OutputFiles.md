@@ -1,3 +1,5 @@
+**NOTE**: When running Hector, make sure that a directory called `output` exists in the current working directory. Otherwise, due to an outstanding [bug](https://github.com/JGCRI/hector/issues/115), output will be silently discarded.
+
 # Output stream categories:
 
 **An important note about time**: The outputstream code currently writes the _end date_ of the current timestep in the outputstream.csv file; e.g., when we're running 1 January 1745 - 31 December 1745, what gets written is "1746". This is not intuitive (most people think of "1746" denoting January 1-December 31) but numerically correct: the date is 1746.0, i.e. midnight on December 31 1745.

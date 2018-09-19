@@ -15,6 +15,24 @@ do to set up Boost is to download and extract it.~~ Hector now requires the `fil
 
 All instructions below assume that you've downloaded the [Hector zip file](https://github.com/JGCRI/hector/archive/master.zip) or [cloned](http://git-scm.com/docs/git-clone) the repository.
 
+Installing and building - R package (Rcpp)
+------------------------------------------
+
+The Hector R package can easily be installed using `devtools::install_github`.
+
+```r
+Sys.setenv(
+  BOOSTROOT = "/path/to/boost/include",
+  BOOSTLIB = "/path/to/boost/lib"
+)
+devtools::install_github("jgcri/hector@rcpp")
+```
+
+...replacing the paths with the full paths Boost header files (`include`, for `BOOSTROOT`) and compiled libraries (`lib`, for `BOOSTLIB`).
+Alternatively, you can specify `BOOSTROOT` and `BOOSTLIB` in your `~/.Renviron` file (though this will not affect currently running R instances, so you will have to restart R for this to take effect).
+Note that the Hector R package only needs these variables for compilation, and, once installed, will run without issue even if these variables are unset.
+
+
 Installing and building - Mac OS X (Xcode)
 ---------------------------------
 

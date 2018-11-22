@@ -115,7 +115,7 @@ when you unpacked Boost. If you unpacked Boost in `$(HOME)/src`, then
 all you need to do is set the `BOOSTVERSION` variable (*q.v.* below) and leave this variable
 at its default value. If you unpacked Boost somewhere else, or if you changed the name
 of the directory that was created when you unpacked it, then you will
-need to set this variable explicitly. 
+need to set this variable explicitly. If the boost libraries are already installed system-wide, a simple `export BOOSTROOT=/usr` works (tested on arch linux). 
 
 * BOOSTVERSION (default: `1_52_0`). This variable should contain the
 version number of the version of Boost that you installed.  The

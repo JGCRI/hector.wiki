@@ -1,3 +1,6 @@
+**NOTE**: This wiki is **outdated** and will soon be removed (see [#344](https://github.com/JGCRI/hector/issues/344) and [#280](https://github.com/JGCRI/hector/issues/280)).
+The updated Hector manual can be found at https://jgcri.github.io/hector/articles/manual.
+
 Welcome to the Hector Wiki!
 ============================
 
